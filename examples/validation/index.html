@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>特征参数独立检测</title><link rel="stylesheet" href="./style.css"></head>
+<body data-state="loading"><header><h1>特征参数独立检测</h1><p>选择正例或反例，主动检测参数；检测通过后可以单独创建节点。检测过程不会自动添加节点。</p>
+<select id="cases" aria-label="验收案例"></select><button id="validate">检测参数</button><button id="create" disabled>检测通过后创建节点</button><button id="accept">验收全部正反例</button><p id="status" role="status">正在加载 CDN Viewer…</p></header>
+<div class="columns"><section><h2>待传入的特征参数</h2><textarea id="input" spellcheck="false" aria-label="特征参数 JSON"></textarea><p class="hint">少量非法数字测试用 {"$number": "NaN"} / {"$number": "Infinity"} 编码；运行前还原为 JavaScript 数值。</p><h2>本例检测选项</h2><pre id="options"></pre></section><section><h2>检测结果</h2><pre id="summary"></pre><div id="issues"></div><details><summary>完整检测报告与数值细节</summary><pre id="report-json"></pre></details></section></div>
+<section><h2>主动创建后的三维结果</h2><div id="view"></div></section><section><h2>正反例验收记录</h2><div id="acceptance">点击“验收全部正反例”执行；反例按预期报告错误也属于验收通过。</div></section>
+<details><summary>完整实际执行源码</summary><pre id="source"></pre></details>
+<script src="https://resource.api.tiangongtuxue.com/tuo-visual-viewer/latest/tuo-visual-viewer.umd.js"></script><script type="module" src="./main.js"></script></body></html>

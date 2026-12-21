@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>tuo-feature27 CDN 示例</title>
+<style>html,body{height:100%;margin:0;font-family:system-ui,sans-serif}body{display:grid;grid-template-rows:auto 1fr auto}header,pre{padding:10px 14px;margin:0}#view{min-height:0}pre{background:#f4f6f8}button{margin-left:12px}</style></head>
+<body data-state="loading"><header><strong>tuo-feature27 · CDN Viewer</strong><button id="reset">重置案例</button></header><main id="view" aria-label="三维特征场景"></main><pre id="status">正在加载官方 Viewer…</pre>
+<script>document.querySelector('#reset').onclick=()=>location.reload();window.addEventListener('error',e=>{document.body.dataset.state='error';document.querySelector('#status').textContent='执行失败：'+(e.error?.message||e.message)});</script>
+<script src="https://resource.api.tiangongtuxue.com/tuo-visual-viewer/latest/tuo-visual-viewer.umd.js"></script><script type="module" src="./main.js"></script></body></html>
