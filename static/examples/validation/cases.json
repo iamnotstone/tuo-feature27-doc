@@ -1,0 +1,7148 @@
+[
+  {
+    "id": "rectangle",
+    "topic": "输入结构",
+    "description": "Document 矩形消息，内法线与环方向正确",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": true,
+      "complete": true
+    }
+  },
+  {
+    "id": "library-type",
+    "topic": "输入结构",
+    "description": "兼容库自身的特征类型",
+    "input": {
+      "type": "CustomFeature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": true,
+      "complete": true
+    }
+  },
+  {
+    "id": "object-depth",
+    "topic": "尺寸",
+    "description": "对象形式深度",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": {
+        "value": 12
+      },
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": true,
+      "complete": true
+    }
+  },
+  {
+    "id": "non-unit-normal",
+    "topic": "方向法线",
+    "description": "非单位法线会归一化，不应误报",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 7,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -7,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -7,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 7,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": true,
+      "complete": true
+    }
+  },
+  {
+    "id": "full-circle",
+    "topic": "闭环",
+    "description": "一个完整 Angle 合法闭环",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 15,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": false
+        }
+      ]
+    },
+    "expected": {
+      "valid": true,
+      "complete": true
+    }
+  },
+  {
+    "id": "oblique-cylinder",
+    "topic": "方向法线",
+    "description": "斜轴圆柱受支持，不要求与加工方向平行",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 15,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0.3,
+            "y": 0.2,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": false
+        }
+      ]
+    },
+    "expected": {
+      "valid": true,
+      "complete": true
+    }
+  },
+  {
+    "id": "sloped-plane",
+    "topic": "方向法线",
+    "description": "倾斜平面侧壁可构成有效切削体",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0.2
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": true,
+      "complete": true
+    }
+  },
+  {
+    "id": "tolerance-override",
+    "topic": "容差",
+    "description": "调用容差覆盖消息容差",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 15,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": false
+        }
+      ],
+      "tolerance": {
+        "meshChordTolerance": 0.5
+      }
+    },
+    "options": {
+      "tolerance": {
+        "meshChordTolerance": 0.05
+      }
+    },
+    "expected": {
+      "valid": true,
+      "complete": true
+    }
+  },
+  {
+    "id": "two-arcs",
+    "topic": "闭环",
+    "description": "两个圆弧形成闭合外边界",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 9,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": false
+        },
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 21,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": false
+        }
+      ]
+    },
+    "expected": {
+      "valid": true,
+      "complete": true
+    }
+  },
+  {
+    "id": "concave",
+    "topic": "轮廓",
+    "description": "凹形轮廓，法线不能用包围盒中心判断",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 30,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -8,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 8,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -22,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 8,
+            "y": 8,
+            "z": 0
+          },
+          "normal": {
+            "x": -12,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 8,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -8,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 20,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": true,
+      "complete": true
+    }
+  },
+  {
+    "id": "islands",
+    "topic": "内外环",
+    "description": "两个互不相交的顺时针圆岛",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "innerLoops": [
+        [
+          {
+            "type": "Angle",
+            "origin": {
+              "x": 10,
+              "y": 10,
+              "z": 0
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": -1
+            },
+            "radius": 3,
+            "clockwise": true
+          }
+        ],
+        [
+          {
+            "type": "Angle",
+            "origin": {
+              "x": 23,
+              "y": 10,
+              "z": 0
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": -1
+            },
+            "radius": 2,
+            "clockwise": true
+          }
+        ]
+      ]
+    },
+    "expected": {
+      "valid": true,
+      "complete": true
+    }
+  },
+  {
+    "id": "rect-island",
+    "topic": "内外环",
+    "description": "顺时针矩形内环，法线指向岛外",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "innerLoops": [
+        [
+          {
+            "type": "Side",
+            "origin": {
+              "x": 8,
+              "y": 6,
+              "z": 0
+            },
+            "normal": {
+              "x": -8,
+              "y": 0,
+              "z": 0
+            }
+          },
+          {
+            "type": "Side",
+            "origin": {
+              "x": 8,
+              "y": 14,
+              "z": 0
+            },
+            "normal": {
+              "x": 0,
+              "y": 10,
+              "z": 0
+            }
+          },
+          {
+            "type": "Side",
+            "origin": {
+              "x": 18,
+              "y": 14,
+              "z": 0
+            },
+            "normal": {
+              "x": 8,
+              "y": 0,
+              "z": 0
+            }
+          },
+          {
+            "type": "Side",
+            "origin": {
+              "x": 18,
+              "y": 6,
+              "z": 0
+            },
+            "normal": {
+              "x": 0,
+              "y": -10,
+              "z": 0
+            }
+          }
+        ]
+      ]
+    },
+    "expected": {
+      "valid": true,
+      "complete": true
+    }
+  },
+  {
+    "id": "tangent-slot",
+    "topic": "相切",
+    "description": "相切墙与圆弧构成胶囊槽，不能把相切一律判错",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 25,
+            "y": 5,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 5,
+          "clockwise": false
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 10,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 5,
+            "y": 5,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 5,
+          "clockwise": false
+        }
+      ]
+    },
+    "expected": {
+      "valid": true,
+      "complete": true
+    }
+  },
+  {
+    "id": "near-cross-valid",
+    "topic": "交点选择",
+    "description": "正确选点后圆弧、直壁和内法线相互一致",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": -6,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 6,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "nearCross": false
+        },
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": false,
+          "nearCross": false
+        }
+      ]
+    },
+    "expected": {
+      "valid": true,
+      "complete": true
+    }
+  },
+  {
+    "id": "near-cross-invalid",
+    "topic": "交点选择",
+    "description": "仅切换 Side.nearCross 导致局部法线与切削区域相反",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": -6,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 6,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "nearCross": true
+        },
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": false,
+          "nearCross": false
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "SIDE_NORMAL_OUTWARD",
+      "path": "loop[1].normal"
+    }
+  },
+  {
+    "id": "taper",
+    "topic": "锥度",
+    "description": "未退化的圆锥切削体",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 15,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": false,
+          "angle": 0.2
+        }
+      ]
+    },
+    "expected": {
+      "valid": true,
+      "complete": true
+    }
+  },
+  {
+    "id": "negative-taper",
+    "topic": "锥度",
+    "description": "当前建模按锥度绝对值解释，负角度保持兼容",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 15,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": false,
+          "angle": -0.2
+        }
+      ]
+    },
+    "expected": {
+      "valid": true,
+      "complete": true
+    }
+  },
+  {
+    "id": "bevel",
+    "topic": "倒角",
+    "description": "有效的上下直倒角",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "topChamferType": "Bevel",
+          "topChamferSize": 1,
+          "bottomChamferType": "Bevel",
+          "bottomChamferSize": 0.5
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "topChamferType": "Bevel",
+          "topChamferSize": 1,
+          "bottomChamferType": "Bevel",
+          "bottomChamferSize": 0.5
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          },
+          "topChamferType": "Bevel",
+          "topChamferSize": 1,
+          "bottomChamferType": "Bevel",
+          "bottomChamferSize": 0.5
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "topChamferType": "Bevel",
+          "topChamferSize": 1,
+          "bottomChamferType": "Bevel",
+          "bottomChamferSize": 0.5
+        }
+      ]
+    },
+    "expected": {
+      "valid": true,
+      "complete": true
+    }
+  },
+  {
+    "id": "round",
+    "topic": "倒角",
+    "description": "有效的上下圆倒角",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "topChamferType": "Round",
+          "topChamferSize": 1,
+          "bottomChamferType": "Round",
+          "bottomChamferSize": 0.5
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "topChamferType": "Round",
+          "topChamferSize": 1,
+          "bottomChamferType": "Round",
+          "bottomChamferSize": 0.5
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          },
+          "topChamferType": "Round",
+          "topChamferSize": 1,
+          "bottomChamferType": "Round",
+          "bottomChamferSize": 0.5
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "topChamferType": "Round",
+          "topChamferSize": 1,
+          "bottomChamferType": "Round",
+          "bottomChamferSize": 0.5
+        }
+      ]
+    },
+    "expected": {
+      "valid": true,
+      "complete": true
+    }
+  },
+  {
+    "id": "mixed-chamfer",
+    "topic": "倒角",
+    "description": "相邻直壁采用不同倒角尺寸",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "topChamferType": "Bevel",
+          "topChamferSize": 1,
+          "bottomChamferType": "Bevel",
+          "bottomChamferSize": 0.5
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "topChamferType": "Bevel",
+          "topChamferSize": 0.5,
+          "bottomChamferType": "Bevel",
+          "bottomChamferSize": 0.5
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          },
+          "topChamferType": "Bevel",
+          "topChamferSize": 1,
+          "bottomChamferType": "Bevel",
+          "bottomChamferSize": 0.5
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "topChamferType": "Bevel",
+          "topChamferSize": 1,
+          "bottomChamferType": "Bevel",
+          "bottomChamferSize": 0.5
+        }
+      ]
+    },
+    "expected": {
+      "valid": true,
+      "complete": true
+    }
+  },
+  {
+    "id": "positive-offset",
+    "topic": "偏移",
+    "description": "矩形与圆岛正偏移后仍合法",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "innerLoops": [
+        [
+          {
+            "type": "Angle",
+            "origin": {
+              "x": 10,
+              "y": 10,
+              "z": 0
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": -1
+            },
+            "radius": 3,
+            "clockwise": true
+          }
+        ],
+        [
+          {
+            "type": "Angle",
+            "origin": {
+              "x": 23,
+              "y": 10,
+              "z": 0
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": -1
+            },
+            "radius": 2,
+            "clockwise": true
+          }
+        ]
+      ],
+      "offset": 0.5
+    },
+    "expected": {
+      "valid": true,
+      "complete": true
+    }
+  },
+  {
+    "id": "negative-offset",
+    "topic": "偏移",
+    "description": "未坍缩的负偏移",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "offset": -1
+    },
+    "expected": {
+      "valid": true,
+      "complete": true
+    }
+  },
+  {
+    "id": "through",
+    "topic": "顶底面",
+    "description": "Through 仍按当前实现检查顶底面",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Through",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": true,
+      "complete": true
+    }
+  },
+  {
+    "id": "split-outside",
+    "topic": "裁切",
+    "description": "分割平面位于特征外侧，完整保留切削体",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "splitPlane": {
+        "origin": {
+          "x": 40,
+          "y": 0,
+          "z": 0
+        },
+        "normal": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        }
+      }
+    },
+    "expected": {
+      "valid": true,
+      "complete": true
+    }
+  },
+  {
+    "id": "null",
+    "topic": "输入结构",
+    "description": "根输入不是对象",
+    "input": null,
+    "expected": {
+      "valid": false,
+      "code": "INVALID_INPUT",
+      "path": "$"
+    }
+  },
+  {
+    "id": "missing-origin",
+    "topic": "输入结构",
+    "description": "缺少起点",
+    "input": {
+      "type": "Feature2_7",
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "INVALID_VECTOR",
+      "path": "origin"
+    }
+  },
+  {
+    "id": "missing-component",
+    "topic": "输入结构",
+    "description": "向量缺少分量",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "INVALID_NUMBER",
+      "path": "direction.z"
+    }
+  },
+  {
+    "id": "invalid-depth-object",
+    "topic": "输入结构",
+    "description": "深度对象缺少 value",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": {},
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "INVALID_NUMBER",
+      "path": "depth.value"
+    }
+  },
+  {
+    "id": "nan",
+    "topic": "输入结构",
+    "description": "半径包含 NaN",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 15,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": {
+            "$number": "NaN"
+          },
+          "clockwise": false
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "INVALID_NUMBER",
+      "path": "loop[0].radius"
+    }
+  },
+  {
+    "id": "infinity",
+    "topic": "输入结构",
+    "description": "偏移为无穷大",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "offset": {
+        "$number": "Infinity"
+      }
+    },
+    "expected": {
+      "valid": false,
+      "code": "INVALID_NUMBER",
+      "path": "offset"
+    }
+  },
+  {
+    "id": "string-coordinate",
+    "topic": "输入结构",
+    "description": "坐标误传字符串",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": "0",
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "INVALID_NUMBER",
+      "path": "origin.x"
+    }
+  },
+  {
+    "id": "feature-type",
+    "topic": "输入结构",
+    "description": "特征类型拼写错误",
+    "input": {
+      "type": "Feature27",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "INVALID_FEATURE_TYPE",
+      "path": "type"
+    }
+  },
+  {
+    "id": "loop-object",
+    "topic": "输入结构",
+    "description": "外环不是数组",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": {}
+    },
+    "expected": {
+      "valid": false,
+      "code": "INVALID_LOOP",
+      "path": "loop"
+    }
+  },
+  {
+    "id": "inner-loop-object",
+    "topic": "输入结构",
+    "description": "内环集合不是数组",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "innerLoops": {}
+    },
+    "expected": {
+      "valid": false,
+      "code": "INVALID_LOOP",
+      "path": "innerLoops"
+    }
+  },
+  {
+    "id": "empty-loop",
+    "topic": "输入结构",
+    "description": "外环为空",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": []
+    },
+    "expected": {
+      "valid": false,
+      "code": "EMPTY_LOOP",
+      "path": "loop"
+    }
+  },
+  {
+    "id": "empty-inner-loop",
+    "topic": "输入结构",
+    "description": "某个内环为空",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "innerLoops": [
+        []
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "EMPTY_LOOP",
+      "path": "innerLoops[0]"
+    }
+  },
+  {
+    "id": "null-wall",
+    "topic": "输入结构",
+    "description": "侧壁不是对象",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        null,
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "INVALID_WALL",
+      "path": "loop[1]"
+    }
+  },
+  {
+    "id": "wall-type",
+    "topic": "输入结构",
+    "description": "侧壁类型拼写错误",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Plane",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "INVALID_WALL_TYPE",
+      "path": "loop[1].type"
+    }
+  },
+  {
+    "id": "boolean",
+    "topic": "输入结构",
+    "description": "nearCross 错传字符串",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "nearCross": "false"
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "INVALID_BOOLEAN",
+      "path": "loop[1].nearCross"
+    }
+  },
+  {
+    "id": "bottom-enum",
+    "topic": "输入结构",
+    "description": "非法底部类型",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Plane",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "INVALID_ENUM",
+      "path": "bottomType"
+    }
+  },
+  {
+    "id": "mode-enum",
+    "topic": "输入结构",
+    "description": "非法交点方案",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "intersectionMode": "auto"
+    },
+    "expected": {
+      "valid": false,
+      "code": "INVALID_ENUM",
+      "path": "intersectionMode"
+    }
+  },
+  {
+    "id": "zero-depth",
+    "topic": "尺寸",
+    "description": "深度为零",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 0,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "NON_POSITIVE_SIZE",
+      "path": "depth"
+    }
+  },
+  {
+    "id": "negative-radius",
+    "topic": "尺寸",
+    "description": "半径为负",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 15,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": -1,
+          "clockwise": false
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "NON_POSITIVE_SIZE",
+      "path": "loop[0].radius"
+    }
+  },
+  {
+    "id": "zero-direction",
+    "topic": "方向法线",
+    "description": "加工方向为零",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "ZERO_VECTOR",
+      "path": "direction"
+    }
+  },
+  {
+    "id": "zero-normal",
+    "topic": "方向法线",
+    "description": "平面法线为零",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "ZERO_VECTOR",
+      "path": "loop[2].normal"
+    }
+  },
+  {
+    "id": "zero-axis",
+    "topic": "方向法线",
+    "description": "圆柱轴向为零",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 15,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "radius": 10,
+          "clockwise": false
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "ZERO_VECTOR",
+      "path": "loop[0].direction"
+    }
+  },
+  {
+    "id": "opposite-axis",
+    "topic": "方向法线",
+    "description": "圆柱轴向与加工方向相反",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 15,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "radius": 10,
+          "clockwise": false
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "ANGLE_DIRECTION_INCOMPATIBLE",
+      "path": "loop[0].direction"
+    }
+  },
+  {
+    "id": "outward-normal",
+    "topic": "法线内侧",
+    "description": "外环一面墙的法线朝外",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "SIDE_NORMAL_OUTWARD",
+      "path": "loop[2].normal"
+    }
+  },
+  {
+    "id": "outward-island-normal",
+    "topic": "法线内侧",
+    "description": "矩形岛一面墙的法线指向岛内",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "innerLoops": [
+        [
+          {
+            "type": "Side",
+            "origin": {
+              "x": 8,
+              "y": 6,
+              "z": 0
+            },
+            "normal": {
+              "x": 8,
+              "y": 0,
+              "z": 0
+            }
+          },
+          {
+            "type": "Side",
+            "origin": {
+              "x": 8,
+              "y": 14,
+              "z": 0
+            },
+            "normal": {
+              "x": 0,
+              "y": 10,
+              "z": 0
+            }
+          },
+          {
+            "type": "Side",
+            "origin": {
+              "x": 18,
+              "y": 14,
+              "z": 0
+            },
+            "normal": {
+              "x": 8,
+              "y": 0,
+              "z": 0
+            }
+          },
+          {
+            "type": "Side",
+            "origin": {
+              "x": 18,
+              "y": 6,
+              "z": 0
+            },
+            "normal": {
+              "x": 0,
+              "y": -10,
+              "z": 0
+            }
+          }
+        ]
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "SIDE_NORMAL_OUTWARD",
+      "path": "innerLoops[0][0].normal"
+    }
+  },
+  {
+    "id": "outer-winding",
+    "topic": "环方向",
+    "description": "仅反转外环数组，法线仍朝向实际内部",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "OUTER_LOOP_WINDING_REVERSED",
+      "path": "loop",
+      "absentCodes": [
+        "SIDE_NORMAL_OUTWARD"
+      ]
+    }
+  },
+  {
+    "id": "inner-winding",
+    "topic": "环方向",
+    "description": "圆岛 clockwise=false，内环方向错误",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "innerLoops": [
+        [
+          {
+            "type": "Angle",
+            "origin": {
+              "x": 10,
+              "y": 10,
+              "z": 0
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": -1
+            },
+            "radius": 3,
+            "clockwise": false
+          }
+        ],
+        [
+          {
+            "type": "Angle",
+            "origin": {
+              "x": 23,
+              "y": 10,
+              "z": 0
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": -1
+            },
+            "radius": 2,
+            "clockwise": true
+          }
+        ]
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "INNER_LOOP_WINDING_REVERSED",
+      "path": "innerLoops[0]"
+    }
+  },
+  {
+    "id": "parallel-section",
+    "topic": "侧壁截面",
+    "description": "侧壁平面与截面平行，无法得到交线",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "WALL_SECTION_FAILED",
+      "path": "loop[0]"
+    }
+  },
+  {
+    "id": "single-side",
+    "topic": "闭环",
+    "description": "一个 Side 不能闭环",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "SINGLE_SIDE_LOOP",
+      "path": "loop"
+    }
+  },
+  {
+    "id": "missing-wall",
+    "topic": "闭环",
+    "description": "矩形缺少一面墙，相邻平行墙无交点",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "JUNCTION_NO_INTERSECTION"
+    }
+  },
+  {
+    "id": "overlap-junction",
+    "topic": "闭环",
+    "description": "连续重复支撑平面导致连接不明确",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "JUNCTION_OVERLAP"
+    }
+  },
+  {
+    "id": "near-gap",
+    "topic": "闭合误差",
+    "description": "近交阈值允许补偿，但实际间隙不满足闭合要求",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 10.05,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": false
+        }
+      ],
+      "tolerance": {
+        "slicerNearIntersectionTolerance": 0.1
+      }
+    },
+    "expected": {
+      "valid": false,
+      "code": "LOOP_JUNCTION_GAP"
+    }
+  },
+  {
+    "id": "self-crossing",
+    "topic": "轮廓",
+    "description": "蝴蝶形自交轮廓",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -20,
+            "y": 20,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 20,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -20,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 20,
+            "y": 20,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 20,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -20,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "CONTOUR_SELF_INTERSECTION"
+    }
+  },
+  {
+    "id": "overlapping-contour",
+    "topic": "轮廓",
+    "description": "非相邻边界重叠并重复经过同一片区域",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 20,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -20,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 20,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -20,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 20,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 10,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 10,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -10,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 10,
+            "y": 10,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -10,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 10,
+            "z": 0
+          },
+          "normal": {
+            "x": 10,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "CONTOUR_OVERLAP"
+    }
+  },
+  {
+    "id": "zero-area",
+    "topic": "轮廓",
+    "description": "两圆相切不能围成非零面积切削体",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": false
+        },
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 20,
+            "y": 0,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": false
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "DEGENERATE_CONTOUR"
+    }
+  },
+  {
+    "id": "island-outside",
+    "topic": "内外环",
+    "description": "圆岛位于外环以外",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "innerLoops": [
+        [
+          {
+            "type": "Angle",
+            "origin": {
+              "x": 40,
+              "y": 10,
+              "z": 0
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": -1
+            },
+            "radius": 3,
+            "clockwise": true
+          }
+        ]
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "INNER_LOOP_OUTSIDE",
+      "path": "innerLoops[0]"
+    }
+  },
+  {
+    "id": "island-crossing",
+    "topic": "内外环",
+    "description": "圆岛跨过外环右壁",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "innerLoops": [
+        [
+          {
+            "type": "Angle",
+            "origin": {
+              "x": 29,
+              "y": 10,
+              "z": 0
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": -1
+            },
+            "radius": 3,
+            "clockwise": true
+          }
+        ]
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "LOOPS_INTERSECT",
+      "path": "innerLoops[0]"
+    }
+  },
+  {
+    "id": "island-tangent",
+    "topic": "内外环",
+    "description": "圆岛与外环右壁精确相切",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "innerLoops": [
+        [
+          {
+            "type": "Angle",
+            "origin": {
+              "x": 27,
+              "y": 10,
+              "z": 0
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": -1
+            },
+            "radius": 3,
+            "clockwise": true
+          }
+        ]
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "LOOPS_INTERSECT",
+      "path": "innerLoops[0]"
+    }
+  },
+  {
+    "id": "islands-overlap",
+    "topic": "内外环",
+    "description": "两个内环相交",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "innerLoops": [
+        [
+          {
+            "type": "Angle",
+            "origin": {
+              "x": 12,
+              "y": 10,
+              "z": 0
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": -1
+            },
+            "radius": 4,
+            "clockwise": true
+          }
+        ],
+        [
+          {
+            "type": "Angle",
+            "origin": {
+              "x": 17,
+              "y": 10,
+              "z": 0
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": -1
+            },
+            "radius": 4,
+            "clockwise": true
+          }
+        ]
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "LOOPS_INTERSECT",
+      "path": "innerLoops[1]"
+    }
+  },
+  {
+    "id": "islands-tangent",
+    "topic": "内外环",
+    "description": "两个圆岛精确相切",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "innerLoops": [
+        [
+          {
+            "type": "Angle",
+            "origin": {
+              "x": 10,
+              "y": 10,
+              "z": 0
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": -1
+            },
+            "radius": 3,
+            "clockwise": true
+          }
+        ],
+        [
+          {
+            "type": "Angle",
+            "origin": {
+              "x": 16,
+              "y": 10,
+              "z": 0
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": -1
+            },
+            "radius": 3,
+            "clockwise": true
+          }
+        ]
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "LOOPS_INTERSECT",
+      "path": "innerLoops[1]"
+    }
+  },
+  {
+    "id": "duplicate-island",
+    "topic": "内外环",
+    "description": "两个完全重复的内环",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "innerLoops": [
+        [
+          {
+            "type": "Angle",
+            "origin": {
+              "x": 15,
+              "y": 10,
+              "z": 0
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": -1
+            },
+            "radius": 3,
+            "clockwise": true
+          }
+        ],
+        [
+          {
+            "type": "Angle",
+            "origin": {
+              "x": 15,
+              "y": 10,
+              "z": 0
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": -1
+            },
+            "radius": 3,
+            "clockwise": true
+          }
+        ]
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "LOOPS_INTERSECT",
+      "path": "innerLoops[1]"
+    }
+  },
+  {
+    "id": "nested-islands",
+    "topic": "内外环",
+    "description": "内环发生不支持的嵌套",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "innerLoops": [
+        [
+          {
+            "type": "Angle",
+            "origin": {
+              "x": 15,
+              "y": 10,
+              "z": 0
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": -1
+            },
+            "radius": 5,
+            "clockwise": true
+          }
+        ],
+        [
+          {
+            "type": "Angle",
+            "origin": {
+              "x": 15,
+              "y": 10,
+              "z": 0
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": -1
+            },
+            "radius": 2,
+            "clockwise": true
+          }
+        ]
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "INNER_LOOPS_NESTED",
+      "path": "innerLoops[1]"
+    }
+  },
+  {
+    "id": "taper-collapse",
+    "topic": "锥度",
+    "description": "锥度导致底部半径坍缩",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 15,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": false,
+          "angle": 0.8
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "TAPER_RADIUS_COLLAPSE",
+      "path": "loop[0].angle"
+    }
+  },
+  {
+    "id": "invalid-taper",
+    "topic": "锥度",
+    "description": "锥度超出有效角度范围",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 15,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": false,
+          "angle": 3.141592653589793
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "INVALID_TAPER",
+      "path": "loop[0].angle"
+    }
+  },
+  {
+    "id": "incomplete-chamfer",
+    "topic": "倒角",
+    "description": "倒角缺少类型",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "topChamferSize": 1
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "INVALID_CHAMFER",
+      "path": "loop[0].topChamferType"
+    }
+  },
+  {
+    "id": "negative-chamfer",
+    "topic": "倒角",
+    "description": "倒角尺寸为负",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "topChamferType": "Bevel",
+          "topChamferSize": -1,
+          "bottomChamferType": "Bevel",
+          "bottomChamferSize": 0.5
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "topChamferType": "Bevel",
+          "topChamferSize": 1,
+          "bottomChamferType": "Bevel",
+          "bottomChamferSize": 0.5
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          },
+          "topChamferType": "Bevel",
+          "topChamferSize": 1,
+          "bottomChamferType": "Bevel",
+          "bottomChamferSize": 0.5
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "topChamferType": "Bevel",
+          "topChamferSize": 1,
+          "bottomChamferType": "Bevel",
+          "bottomChamferSize": 0.5
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "INVALID_CHAMFER",
+      "path": "loop[0].topChamferSize"
+    }
+  },
+  {
+    "id": "overlapping-chamfers",
+    "topic": "倒角",
+    "description": "上下倒角合计深度超过特征深度",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "topChamferType": "Bevel",
+          "topChamferSize": 8,
+          "bottomChamferType": "Bevel",
+          "bottomChamferSize": 8
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          },
+          "topChamferType": "Bevel",
+          "topChamferSize": 1,
+          "bottomChamferType": "Bevel",
+          "bottomChamferSize": 0.5
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          },
+          "topChamferType": "Bevel",
+          "topChamferSize": 1,
+          "bottomChamferType": "Bevel",
+          "bottomChamferSize": 0.5
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "topChamferType": "Bevel",
+          "topChamferSize": 1,
+          "bottomChamferType": "Bevel",
+          "bottomChamferSize": 0.5
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "CHAMFER_OVERLAP",
+      "path": "loop[0]"
+    }
+  },
+  {
+    "id": "offset-depth-collapse",
+    "topic": "偏移",
+    "description": "负偏移使整体深度消失",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "offset": -6
+    },
+    "expected": {
+      "valid": false,
+      "code": "OFFSET_COLLAPSE",
+      "path": "offset"
+    }
+  },
+  {
+    "id": "offset-radius-collapse",
+    "topic": "偏移",
+    "description": "圆岛正偏移后半径消失",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "innerLoops": [
+        [
+          {
+            "type": "Angle",
+            "origin": {
+              "x": 10,
+              "y": 10,
+              "z": 0
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": -1
+            },
+            "radius": 3,
+            "clockwise": true
+          }
+        ],
+        [
+          {
+            "type": "Angle",
+            "origin": {
+              "x": 23,
+              "y": 10,
+              "z": 0
+            },
+            "direction": {
+              "x": 0,
+              "y": 0,
+              "z": -1
+            },
+            "radius": 2,
+            "clockwise": true
+          }
+        ]
+      ],
+      "offset": 4
+    },
+    "expected": {
+      "valid": false,
+      "code": "OFFSET_RADIUS_COLLAPSE"
+    }
+  },
+  {
+    "id": "top-only-collapse",
+    "topic": "顶底面",
+    "description": "斜轴圆弧仅在顶部相切，顶部无法封面",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "direction": {
+            "x": 0.4,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": false
+        },
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 21.54065922853802,
+            "y": 0,
+            "z": 0
+          },
+          "direction": {
+            "x": -0.4,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": false
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "TOP_CAP_FAILED",
+      "checks": {
+        "top": "failed",
+        "bottom": "passed"
+      }
+    }
+  },
+  {
+    "id": "bottom-only-collapse",
+    "topic": "顶底面",
+    "description": "斜轴圆弧仅在底部相切，底部无法封面",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "direction": {
+            "x": -0.4,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": false
+        },
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 11.940659228538017,
+            "y": 0,
+            "z": 0
+          },
+          "direction": {
+            "x": 0.4,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": false
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "BOTTOM_CAP_FAILED",
+      "checks": {
+        "top": "passed",
+        "bottom": "failed"
+      }
+    }
+  },
+  {
+    "id": "invalid-split",
+    "topic": "裁切",
+    "description": "分割平面不是对象",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "splitPlane": false
+    },
+    "expected": {
+      "valid": false,
+      "code": "INVALID_SPLIT_PLANE",
+      "path": "splitPlane"
+    }
+  },
+  {
+    "id": "zero-split-normal",
+    "topic": "裁切",
+    "description": "分割平面法线为零",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "splitPlane": {
+        "origin": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "normal": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      }
+    },
+    "expected": {
+      "valid": false,
+      "code": "ZERO_VECTOR",
+      "path": "splitPlane.normal"
+    }
+  },
+  {
+    "id": "split-removes-all",
+    "topic": "裁切",
+    "description": "分割移除整个特征",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "splitPlane": {
+        "origin": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "normal": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        }
+      }
+    },
+    "expected": {
+      "valid": false,
+      "code": "EMPTY_MESH"
+    }
+  },
+  {
+    "id": "split-open-result",
+    "topic": "裁切",
+    "description": "当前常规裁切产生开放边，不能误判为封闭切削体",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "splitPlane": {
+        "origin": {
+          "x": 15,
+          "y": 0,
+          "z": 0
+        },
+        "normal": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        }
+      }
+    },
+    "expected": {
+      "valid": false,
+      "code": "MESH_OPEN_BOUNDARY"
+    }
+  },
+  {
+    "id": "parasite-no-host",
+    "topic": "寄生上下文",
+    "description": "基础切削体可检测，但最终宿主布尔结果缺少上下文",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "parasite": true
+    },
+    "expected": {
+      "valid": false,
+      "code": "HOST_CONTEXT_REQUIRED",
+      "path": "parasite",
+      "checks": {
+        "loops": "passed",
+        "top": "passed",
+        "bottom": "passed",
+        "mesh": "passed",
+        "host": "blocked"
+      },
+      "complete": false
+    }
+  },
+  {
+    "id": "invalid-tolerance",
+    "topic": "容差",
+    "description": "公差为零",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "tolerance": {
+        "meshChordTolerance": 0
+      }
+    },
+    "expected": {
+      "valid": false,
+      "code": "INVALID_TOLERANCE",
+      "path": "tolerance.meshChordTolerance"
+    }
+  },
+  {
+    "id": "unknown-tolerance",
+    "topic": "容差",
+    "description": "容差字段拼写错误",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "tolerance": {
+        "chordTolerance": 0.1
+      }
+    },
+    "expected": {
+      "valid": false,
+      "code": "UNKNOWN_TOLERANCE",
+      "path": "tolerance.chordTolerance"
+    }
+  },
+  {
+    "id": "invalid-options",
+    "topic": "资源与异常",
+    "description": "闭合容差不能为零",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "options": {
+      "closureTolerance": 0
+    },
+    "expected": {
+      "valid": false,
+      "code": "INVALID_OPTIONS",
+      "path": "options.closureTolerance"
+    }
+  },
+  {
+    "id": "section-limit",
+    "topic": "资源与异常",
+    "description": "检测预算不足必须返回未完成",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 15,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": false
+        }
+      ]
+    },
+    "options": {
+      "maxSectionPoints": 16
+    },
+    "expected": {
+      "valid": false,
+      "code": "VALIDATION_LIMIT",
+      "complete": false
+    }
+  },
+  {
+    "id": "mesh-limit",
+    "topic": "资源与异常",
+    "description": "网格预算不足不能返回通过",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "options": {
+      "maxMeshTriangles": 4
+    },
+    "expected": {
+      "valid": false,
+      "code": "VALIDATION_LIMIT",
+      "complete": false
+    }
+  },
+  {
+    "id": "float32-overflow",
+    "topic": "最终网格",
+    "description": "有限的极大深度在最终 Float32 顶点中溢出",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 1e+40,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 0,
+            "z": 0
+          },
+          "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 30,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          }
+        },
+        {
+          "type": "Side",
+          "origin": {
+            "x": 0,
+            "y": 20,
+            "z": 0
+          },
+          "normal": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "NON_FINITE_VERTEX"
+    }
+  },
+  {
+    "id": "arc-matrix-0-0-1",
+    "topic": "圆弧组合",
+    "description": "前弧 clockwise=false，当前弧 clockwise=false，前弧 nearCross=true",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 9,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": false,
+          "nearCross": true
+        },
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 21,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": false
+        }
+      ]
+    },
+    "expected": {
+      "valid": true,
+      "complete": true
+    }
+  },
+  {
+    "id": "arc-matrix-0-0-0",
+    "topic": "圆弧组合",
+    "description": "前弧 clockwise=false，当前弧 clockwise=false，前弧 nearCross=false",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 9,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": false,
+          "nearCross": false
+        },
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 21,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": false
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "DEGENERATE_CONTOUR"
+    }
+  },
+  {
+    "id": "arc-matrix-0-1-1",
+    "topic": "圆弧组合",
+    "description": "前弧 clockwise=false，当前弧 clockwise=true，前弧 nearCross=true",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 9,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": false,
+          "nearCross": true
+        },
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 21,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": true
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "DEGENERATE_CONTOUR"
+    }
+  },
+  {
+    "id": "arc-matrix-0-1-0",
+    "topic": "圆弧组合",
+    "description": "前弧 clockwise=false，当前弧 clockwise=true，前弧 nearCross=false",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 9,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": false,
+          "nearCross": false
+        },
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 21,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": true
+        }
+      ]
+    },
+    "expected": {
+      "valid": true,
+      "complete": true
+    }
+  },
+  {
+    "id": "arc-matrix-1-0-1",
+    "topic": "圆弧组合",
+    "description": "前弧 clockwise=true，当前弧 clockwise=false，前弧 nearCross=true",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 9,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": true,
+          "nearCross": true
+        },
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 21,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": false
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "DEGENERATE_CONTOUR"
+    }
+  },
+  {
+    "id": "arc-matrix-1-0-0",
+    "topic": "圆弧组合",
+    "description": "前弧 clockwise=true，当前弧 clockwise=false，前弧 nearCross=false",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 9,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": true,
+          "nearCross": false
+        },
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 21,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": false
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "OUTER_LOOP_WINDING_REVERSED"
+    }
+  },
+  {
+    "id": "arc-matrix-1-1-1",
+    "topic": "圆弧组合",
+    "description": "前弧 clockwise=true，当前弧 clockwise=true，前弧 nearCross=true",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 9,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": true,
+          "nearCross": true
+        },
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 21,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": true
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "OUTER_LOOP_WINDING_REVERSED"
+    }
+  },
+  {
+    "id": "arc-matrix-1-1-0",
+    "topic": "圆弧组合",
+    "description": "前弧 clockwise=true，当前弧 clockwise=true，前弧 nearCross=false",
+    "input": {
+      "type": "Feature2_7",
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "depth": 12,
+      "bottomType": "Blind",
+      "loop": [
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 9,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": true,
+          "nearCross": false
+        },
+        {
+          "type": "Angle",
+          "origin": {
+            "x": 21,
+            "y": 10,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "radius": 10,
+          "clockwise": true
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "DEGENERATE_CONTOUR"
+    }
+  }
+]

@@ -1,0 +1,1060 @@
+{
+  "parameterCases": 94,
+  "geometryCases": 20,
+  "backendBoundaryCases": 9,
+  "diagnosticCodes": 64,
+  "coverage": [
+    {
+      "code": "ANGLE_DIRECTION_INCOMPATIBLE",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "opposite-axis"
+        }
+      ]
+    },
+    {
+      "code": "BOTTOM_CAP_FAILED",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "zero-area"
+        },
+        {
+          "kind": "parameter",
+          "id": "bottom-only-collapse"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-0-0-0"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-0-1-1"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-1-0-1"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-1-1-0"
+        },
+        {
+          "kind": "backendBoundary",
+          "id": "封面静默跳过"
+        }
+      ]
+    },
+    {
+      "code": "CAP_COVERAGE_MISMATCH",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "overlapping-contour"
+        },
+        {
+          "kind": "parameter",
+          "id": "island-outside"
+        },
+        {
+          "kind": "parameter",
+          "id": "island-crossing"
+        },
+        {
+          "kind": "parameter",
+          "id": "islands-overlap"
+        },
+        {
+          "kind": "parameter",
+          "id": "duplicate-island"
+        },
+        {
+          "kind": "parameter",
+          "id": "nested-islands"
+        },
+        {
+          "kind": "geometry",
+          "id": "封面错误填孔"
+        },
+        {
+          "kind": "geometry",
+          "id": "封面遗漏半个区域"
+        },
+        {
+          "kind": "geometry",
+          "id": "封面不共面"
+        },
+        {
+          "kind": "geometry",
+          "id": "封面重叠与遗漏面积相抵"
+        }
+      ]
+    },
+    {
+      "code": "CAP_NOT_PLANAR",
+      "witnesses": [
+        {
+          "kind": "geometry",
+          "id": "封面不共面"
+        }
+      ]
+    },
+    {
+      "code": "CHAMFER_OVERLAP",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "overlapping-chamfers"
+        }
+      ]
+    },
+    {
+      "code": "CONTOUR_CHECK_FAILED",
+      "witnesses": [
+        {
+          "kind": "backendBoundary",
+          "id": "轮廓求交后端异常"
+        }
+      ]
+    },
+    {
+      "code": "CONTOUR_NOT_PLANAR",
+      "witnesses": [
+        {
+          "kind": "backendBoundary",
+          "id": "后端截面不共面"
+        }
+      ]
+    },
+    {
+      "code": "CONTOUR_OVERLAP",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "overlapping-contour"
+        }
+      ]
+    },
+    {
+      "code": "CONTOUR_SELF_INTERSECTION",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "self-crossing"
+        },
+        {
+          "kind": "parameter",
+          "id": "overlapping-contour"
+        }
+      ]
+    },
+    {
+      "code": "DEGENERATE_CONTOUR",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "self-crossing"
+        },
+        {
+          "kind": "parameter",
+          "id": "zero-area"
+        },
+        {
+          "kind": "parameter",
+          "id": "top-only-collapse"
+        },
+        {
+          "kind": "parameter",
+          "id": "bottom-only-collapse"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-0-0-0"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-0-1-1"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-1-0-1"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-1-1-0"
+        }
+      ]
+    },
+    {
+      "code": "DEGENERATE_TRIANGLE",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "zero-area"
+        },
+        {
+          "kind": "parameter",
+          "id": "top-only-collapse"
+        },
+        {
+          "kind": "parameter",
+          "id": "bottom-only-collapse"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-0-0-0"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-0-1-1"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-1-0-1"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-1-1-0"
+        },
+        {
+          "kind": "geometry",
+          "id": "退化三角形"
+        }
+      ]
+    },
+    {
+      "code": "DEGENERATE_WALL",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "zero-area"
+        },
+        {
+          "kind": "parameter",
+          "id": "top-only-collapse"
+        },
+        {
+          "kind": "parameter",
+          "id": "bottom-only-collapse"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-0-0-0"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-0-1-1"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-1-0-1"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-1-1-0"
+        }
+      ]
+    },
+    {
+      "code": "DUPLICATE_FACE",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "duplicate-island"
+        },
+        {
+          "kind": "geometry",
+          "id": "重复面和非流形边"
+        }
+      ]
+    },
+    {
+      "code": "EMPTY_GEOMETRY",
+      "witnesses": [
+        {
+          "kind": "geometry",
+          "id": "空几何"
+        }
+      ]
+    },
+    {
+      "code": "EMPTY_LOOP",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "empty-loop"
+        },
+        {
+          "kind": "parameter",
+          "id": "empty-inner-loop"
+        }
+      ]
+    },
+    {
+      "code": "EMPTY_MESH",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "zero-area"
+        },
+        {
+          "kind": "parameter",
+          "id": "split-removes-all"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-0-0-0"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-0-1-1"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-1-0-1"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-1-1-0"
+        },
+        {
+          "kind": "geometry",
+          "id": "越界索引"
+        },
+        {
+          "kind": "geometry",
+          "id": "不完整三角形索引"
+        },
+        {
+          "kind": "geometry",
+          "id": "非法顶点"
+        },
+        {
+          "kind": "geometry",
+          "id": "退化三角形"
+        },
+        {
+          "kind": "geometry",
+          "id": "空几何"
+        }
+      ]
+    },
+    {
+      "code": "HOST_CONTEXT_REQUIRED",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "parasite-no-host"
+        }
+      ]
+    },
+    {
+      "code": "INNER_LOOPS_NESTED",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "nested-islands"
+        }
+      ]
+    },
+    {
+      "code": "INNER_LOOP_OUTSIDE",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "island-outside"
+        },
+        {
+          "kind": "parameter",
+          "id": "island-crossing"
+        }
+      ]
+    },
+    {
+      "code": "INNER_LOOP_WINDING_REVERSED",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "inner-winding"
+        }
+      ]
+    },
+    {
+      "code": "INVALID_BOOLEAN",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "boolean"
+        }
+      ]
+    },
+    {
+      "code": "INVALID_CHAMFER",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "incomplete-chamfer"
+        },
+        {
+          "kind": "parameter",
+          "id": "negative-chamfer"
+        }
+      ]
+    },
+    {
+      "code": "INVALID_ENUM",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "bottom-enum"
+        },
+        {
+          "kind": "parameter",
+          "id": "mode-enum"
+        }
+      ]
+    },
+    {
+      "code": "INVALID_FEATURE_TYPE",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "feature-type"
+        }
+      ]
+    },
+    {
+      "code": "INVALID_INPUT",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "null"
+        }
+      ]
+    },
+    {
+      "code": "INVALID_LOOP",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "loop-object"
+        },
+        {
+          "kind": "parameter",
+          "id": "inner-loop-object"
+        }
+      ]
+    },
+    {
+      "code": "INVALID_NUMBER",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "missing-component"
+        },
+        {
+          "kind": "parameter",
+          "id": "invalid-depth-object"
+        },
+        {
+          "kind": "parameter",
+          "id": "nan"
+        },
+        {
+          "kind": "parameter",
+          "id": "infinity"
+        },
+        {
+          "kind": "parameter",
+          "id": "string-coordinate"
+        }
+      ]
+    },
+    {
+      "code": "INVALID_OPTIONS",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "invalid-options"
+        }
+      ]
+    },
+    {
+      "code": "INVALID_SECTION_POINTS",
+      "witnesses": [
+        {
+          "kind": "backendBoundary",
+          "id": "后端截面非法坐标"
+        }
+      ]
+    },
+    {
+      "code": "INVALID_SPLIT_PLANE",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "invalid-split"
+        }
+      ]
+    },
+    {
+      "code": "INVALID_TAPER",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "invalid-taper"
+        }
+      ]
+    },
+    {
+      "code": "INVALID_TOLERANCE",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "invalid-tolerance"
+        }
+      ]
+    },
+    {
+      "code": "INVALID_TRIANGLE_INDICES",
+      "witnesses": [
+        {
+          "kind": "geometry",
+          "id": "越界索引"
+        },
+        {
+          "kind": "geometry",
+          "id": "不完整三角形索引"
+        }
+      ]
+    },
+    {
+      "code": "INVALID_VECTOR",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "missing-origin"
+        }
+      ]
+    },
+    {
+      "code": "INVALID_WALL",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "null-wall"
+        }
+      ]
+    },
+    {
+      "code": "INVALID_WALL_TYPE",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "wall-type"
+        }
+      ]
+    },
+    {
+      "code": "JUNCTION_NO_INTERSECTION",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "missing-wall"
+        }
+      ]
+    },
+    {
+      "code": "JUNCTION_SELECTION_FAILED",
+      "witnesses": [
+        {
+          "kind": "backendBoundary",
+          "id": "选点后端异常"
+        }
+      ]
+    },
+    {
+      "code": "LOOPS_INTERSECT",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "island-crossing"
+        },
+        {
+          "kind": "parameter",
+          "id": "island-tangent"
+        },
+        {
+          "kind": "parameter",
+          "id": "islands-overlap"
+        },
+        {
+          "kind": "parameter",
+          "id": "islands-tangent"
+        },
+        {
+          "kind": "parameter",
+          "id": "duplicate-island"
+        }
+      ]
+    },
+    {
+      "code": "LOOP_BUILD_FAILED",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "parallel-section"
+        },
+        {
+          "kind": "parameter",
+          "id": "single-side"
+        },
+        {
+          "kind": "parameter",
+          "id": "missing-wall"
+        },
+        {
+          "kind": "parameter",
+          "id": "overlap-junction"
+        },
+        {
+          "kind": "parameter",
+          "id": "near-gap"
+        },
+        {
+          "kind": "parameter",
+          "id": "self-crossing"
+        },
+        {
+          "kind": "parameter",
+          "id": "taper-collapse"
+        },
+        {
+          "kind": "parameter",
+          "id": "offset-radius-collapse"
+        },
+        {
+          "kind": "backendBoundary",
+          "id": "选点后端异常"
+        }
+      ]
+    },
+    {
+      "code": "LOOP_JUNCTION_GAP",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "near-gap"
+        },
+        {
+          "kind": "parameter",
+          "id": "top-only-collapse"
+        },
+        {
+          "kind": "parameter",
+          "id": "bottom-only-collapse"
+        },
+        {
+          "kind": "backendBoundary",
+          "id": "后端截面不共面"
+        }
+      ]
+    },
+    {
+      "code": "MESH_BUILD_FAILED",
+      "witnesses": [
+        {
+          "kind": "backendBoundary",
+          "id": "网格后端异常"
+        }
+      ]
+    },
+    {
+      "code": "MESH_INCONSISTENT_WINDING",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "outer-winding"
+        },
+        {
+          "kind": "parameter",
+          "id": "inner-winding"
+        },
+        {
+          "kind": "parameter",
+          "id": "overlapping-contour"
+        },
+        {
+          "kind": "parameter",
+          "id": "island-outside"
+        },
+        {
+          "kind": "parameter",
+          "id": "island-crossing"
+        },
+        {
+          "kind": "parameter",
+          "id": "islands-overlap"
+        },
+        {
+          "kind": "parameter",
+          "id": "nested-islands"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-1-0-0"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-1-1-1"
+        },
+        {
+          "kind": "geometry",
+          "id": "局部反向三角形"
+        }
+      ]
+    },
+    {
+      "code": "MESH_INWARD_WINDING",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "outer-winding"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-1-0-0"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-1-1-1"
+        },
+        {
+          "kind": "geometry",
+          "id": "整体反向封闭网格"
+        }
+      ]
+    },
+    {
+      "code": "MESH_NON_MANIFOLD",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "overlapping-contour"
+        },
+        {
+          "kind": "parameter",
+          "id": "islands-tangent"
+        },
+        {
+          "kind": "parameter",
+          "id": "duplicate-island"
+        },
+        {
+          "kind": "geometry",
+          "id": "重复面和非流形边"
+        },
+        {
+          "kind": "geometry",
+          "id": "单点相接的非流形体"
+        }
+      ]
+    },
+    {
+      "code": "MESH_OPEN_BOUNDARY",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "top-only-collapse"
+        },
+        {
+          "kind": "parameter",
+          "id": "bottom-only-collapse"
+        },
+        {
+          "kind": "parameter",
+          "id": "split-open-result"
+        },
+        {
+          "kind": "parameter",
+          "id": "float32-overflow"
+        },
+        {
+          "kind": "geometry",
+          "id": "开放方块"
+        },
+        {
+          "kind": "geometry",
+          "id": "零体积平面"
+        },
+        {
+          "kind": "backendBoundary",
+          "id": "封面静默跳过"
+        }
+      ]
+    },
+    {
+      "code": "MESH_SELF_INTERSECTION",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "overlapping-contour"
+        },
+        {
+          "kind": "parameter",
+          "id": "island-crossing"
+        },
+        {
+          "kind": "parameter",
+          "id": "islands-overlap"
+        },
+        {
+          "kind": "parameter",
+          "id": "duplicate-island"
+        },
+        {
+          "kind": "parameter",
+          "id": "top-only-collapse"
+        },
+        {
+          "kind": "parameter",
+          "id": "bottom-only-collapse"
+        },
+        {
+          "kind": "geometry",
+          "id": "重复面和非流形边"
+        },
+        {
+          "kind": "geometry",
+          "id": "两个穿插封闭体"
+        }
+      ]
+    },
+    {
+      "code": "NEAR_INTERSECTION_USED",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "near-gap"
+        }
+      ]
+    },
+    {
+      "code": "NON_FINITE_VERTEX",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "float32-overflow"
+        },
+        {
+          "kind": "geometry",
+          "id": "非法顶点"
+        }
+      ]
+    },
+    {
+      "code": "NON_POSITIVE_SIZE",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "zero-depth"
+        },
+        {
+          "kind": "parameter",
+          "id": "negative-radius"
+        }
+      ]
+    },
+    {
+      "code": "OFFSET_COLLAPSE",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "offset-depth-collapse"
+        }
+      ]
+    },
+    {
+      "code": "OFFSET_RADIUS_COLLAPSE",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "taper-collapse"
+        },
+        {
+          "kind": "parameter",
+          "id": "offset-radius-collapse"
+        }
+      ]
+    },
+    {
+      "code": "OUTER_LOOP_WINDING_REVERSED",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "outer-winding"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-1-0-0"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-1-1-1"
+        }
+      ]
+    },
+    {
+      "code": "SIDE_NORMAL_OUTWARD",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "near-cross-invalid"
+        },
+        {
+          "kind": "parameter",
+          "id": "outward-normal"
+        },
+        {
+          "kind": "parameter",
+          "id": "outward-island-normal"
+        }
+      ]
+    },
+    {
+      "code": "SINGLE_SIDE_LOOP",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "single-side"
+        }
+      ]
+    },
+    {
+      "code": "SPLIT_BUILD_FAILED",
+      "witnesses": [
+        {
+          "kind": "backendBoundary",
+          "id": "分割后端异常"
+        }
+      ]
+    },
+    {
+      "code": "TAPER_RADIUS_COLLAPSE",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "taper-collapse"
+        }
+      ]
+    },
+    {
+      "code": "TOP_CAP_FAILED",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "zero-area"
+        },
+        {
+          "kind": "parameter",
+          "id": "top-only-collapse"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-0-0-0"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-0-1-1"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-1-0-1"
+        },
+        {
+          "kind": "parameter",
+          "id": "arc-matrix-1-1-0"
+        },
+        {
+          "kind": "backendBoundary",
+          "id": "封面静默跳过"
+        }
+      ]
+    },
+    {
+      "code": "UNKNOWN_TOLERANCE",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "unknown-tolerance"
+        }
+      ]
+    },
+    {
+      "code": "VALIDATION_EXCEPTION",
+      "witnesses": [
+        {
+          "kind": "backendBoundary",
+          "id": "输入访问异常"
+        }
+      ]
+    },
+    {
+      "code": "VALIDATION_LIMIT",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "section-limit"
+        },
+        {
+          "kind": "parameter",
+          "id": "mesh-limit"
+        }
+      ]
+    },
+    {
+      "code": "WALL_SECTION_FAILED",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "parallel-section"
+        }
+      ]
+    },
+    {
+      "code": "ZERO_VECTOR",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "zero-direction"
+        },
+        {
+          "kind": "parameter",
+          "id": "zero-normal"
+        },
+        {
+          "kind": "parameter",
+          "id": "zero-axis"
+        },
+        {
+          "kind": "parameter",
+          "id": "zero-split-normal"
+        }
+      ]
+    },
+    {
+      "code": "ZERO_VOLUME",
+      "witnesses": [
+        {
+          "kind": "parameter",
+          "id": "float32-overflow"
+        },
+        {
+          "kind": "geometry",
+          "id": "零体积平面"
+        }
+      ]
+    }
+  ]
+}

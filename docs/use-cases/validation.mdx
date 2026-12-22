@@ -1,0 +1,67 @@
+---
+sidebar_position: 1
+---
+
+import ValidationExample from '@site/src/components/ValidationExample';
+
+# 独立检测与正反例验收
+
+将准备传给 `build_description` 的参数交给 `validateFeature27`，根据返回结果提示数据问题，再由用户决定是否创建节点。检测操作自身不添加节点。
+
+## 定义参数与主动调用
+
+```js
+import {validateFeature27} from '@tuo/feature27';
+
+const featureData = {
+  type: 'Feature2_7',
+  origin: {x: 0, y: 0, z: 0},
+  direction: {x: 0, y: 0, z: -1},
+  depth: 12,
+  loop: [
+    {type: 'Side', origin: {x: 0, y: 0, z: 0}, normal: {x: 0, y: 1, z: 0}},
+    {type: 'Side', origin: {x: 30, y: 0, z: 0}, normal: {x: -1, y: 0, z: 0}},
+    {type: 'Side', origin: {x: 30, y: 20, z: 0}, normal: {x: 0, y: -1, z: 0}},
+    {type: 'Side', origin: {x: 0, y: 20, z: 0}, normal: {x: 1, y: 0, z: 0}},
+  ],
+};
+
+const result = validateFeature27(featureData);
+console.log(result.valid, result.complete, result.checks);
+console.table(result.issues);
+
+// 这是调用方的显式选择；validateFeature27 不会执行这一步。
+if (result.valid) {
+  doc.addNode({
+    build_description: {...featureData, tolerance: result.tolerance},
+  });
+}
+```
+
+## 对比法线和环方向错误
+
+```js
+const normalError = structuredClone(featureData);
+normalError.loop[2].normal.y = 1;
+const normalReport = validateFeature27(normalError);
+// SIDE_NORMAL_OUTWARD，path 为 loop[2].normal，并包含问题位置。
+
+const orderError = structuredClone(featureData);
+orderError.loop.reverse();
+const orderReport = validateFeature27(orderError);
+// OUTER_LOOP_WINDING_REVERSED；原法线仍指向实际内部，不应一起误报。
+```
+
+## 运行和验收
+
+本页提供与自动验收相同的 94 组输入：25 组合法正例、69 组错误或缺少上下文的反例。覆盖输入结构、方向法线、环顺序、相切与闭环、内外环、锥度倒角、偏移、顶底面独立失败、裁切、容差及资源限制，也包含两圆弧的全部八种开关组合。
+
+选择一个案例后点击“检测参数”，可以修改输入再次检测；只有本次输入通过后，“检测通过后创建节点”按钮才可用。修改参数会使上次检测结果失效。
+
+点击“验收全部正反例”，会核对是否通过、目标错误码、参数路径，以及部分案例的阶段状态。反例按预期报告错误或未完成，属于**验收通过**，不意味着该特征允许创建。批量验收结束后，节点创建次数不会改变。
+
+少量 NaN/Infinity 用例在下载的 JSON 中使用 `$number` 标记，运行前还原为 JavaScript 非法数值；该标记仅是用例文件的编码方式，公开函数接收原始 JavaScript 数值。
+
+<ValidationExample />
+
+页面中的三维显示通过 CDN Viewer 加载，并注册当前 Builder，保证检测与实际创建使用同一份 Feature27 实现。公开函数的[选项、返回字段与错误码说明](../feature-modules/validation)不依赖 Viewer。

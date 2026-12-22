@@ -1,0 +1,4 @@
+:root { --ifm-color-primary: #2e8555; --ifm-code-font-size: 95%; }
+html[data-theme='dark'] { --ifm-color-primary: #5ac58a; }
+ .example-preview { width: 100%; min-height: 480px; border: 1px solid var(--ifm-color-emphasis-300); border-radius: 8px; background: #fff; }
+ .example-source { margin-top: 1rem; }

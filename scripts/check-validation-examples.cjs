@@ -1,0 +1,16 @@
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const ts=require('typescript');
+const root=path.resolve(__dirname,'../..');
+const source=fs.readFileSync(path.join(root,'tests/validation-cases.ts'),'utf8');
+const compiled=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText;
+const exportsObject={};vm.runInNewContext(compiled,{exports:exportsObject,structuredClone});
+const encode=value=>JSON.stringify(value,(_,v)=>typeof v==='number'&&!Number.isFinite(v)?{$number:String(v)}:v);
+const actual=JSON.parse(fs.readFileSync(path.join(root,'manual/static/examples/validation/cases.json'),'utf8'));
+if(encode(exportsObject.validationCases)!==JSON.stringify(actual))throw new Error('Validation fixtures differ from the acceptance tests; run npm run test:validation -- --write-validation-cases');
+const validationSource=fs.readdirSync(path.join(root,'src/validation')).filter(f=>f.endsWith('.ts')).map(f=>fs.readFileSync(path.join(root,'src/validation',f),'utf8')).join('\n');
+const codes=[...new Set([...validationSource.matchAll(/'([A-Z][A-Z_]+)'/g)].map(m=>m[1]))];
+const documentation=fs.readFileSync(path.join(root,'manual/docs/feature-modules/validation.md'),'utf8');
+for(const code of codes)if(!documentation.includes('`'+code+'`'))throw new Error('Undocumented validation diagnostic: '+code);
+console.log(`Verified ${actual.length} validation examples against TypeScript acceptance fixtures`);

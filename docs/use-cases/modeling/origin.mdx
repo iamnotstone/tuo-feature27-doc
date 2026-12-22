@@ -1,0 +1,85 @@
+---
+sidebar_position: 2
+---
+
+import ModelingExample from '@site/src/components/ModelingExample';
+
+# 起点与深度
+
+origin 确定起始截面，depth 沿 direction 延伸。平面支撑位置与起点一起平移。
+
+## 建模步骤与观察方法
+
+先执行基准模型，再只改变标注的参数。各变体共用三维视角和比例；下方截面、包围盒、网格数量与几何指纹均从实际计算结果取得。
+
+## 特征定义与参数变体
+
+下面的代码包含本例使用的辅助函数和全部参数变体，与交互演示使用相同的建模输入。
+
+```js title="特征定义与参数变体"
+const v = (x = 0, y = 0, z = 0) => ({
+  x,
+  y,
+  z
+});
+const side = (x, y, nx, ny) => ({
+  type: 'Side',
+  origin: v(x, y),
+  normal: v(nx, ny)
+});
+const rectangle = () => ({
+  type: 'CustomFeature2_7',
+  origin: v(),
+  direction: v(0, 0, -1),
+  depth: 12,
+  bottomType: 'Blind',
+  loop: [side(0, 0, 0, 1), side(30, 0, -1, 0), side(30, 20, 0, -1), side(0, 20, 1, 0)]
+});
+const variant = (label, input, extra = {}) => ({
+  label,
+  input,
+  ...extra
+});
+const change = (make, fn) => {
+  const x = make();
+  fn(x);
+  return x;
+};
+const variants = [variant('起点 Z=0', rectangle()), variant('起点 Z=8', change(rectangle, x => {
+  x.origin.z = 8;
+  x.loop.forEach(w => w.origin.z = 8);
+}))];
+```
+
+## 执行建模
+
+安装公开包后，将下面的调用接在上方定义后执行。每个变体独立建模，返回的对象可交给 Three.js 场景显示；浏览器中的 CDN Viewer 已完成显示接入。
+
+```js title="建模调用"
+import { Builder, setDefaultFeature27Tolerance, resetDefaultFeature27Tolerance } from '@tuo/feature27';
+
+// 接在上方 variants 定义后执行；object 是可加入 Three.js 场景的结果。
+for (const variant of variants) {
+  resetDefaultFeature27Tolerance();
+  try {
+    if (variant.defaults) setDefaultFeature27Tolerance(variant.defaults);
+    const input = structuredClone(variant.input);
+    const object = new Builder().getThreeObject(input, variant.options);
+    console.log(variant.label, object);
+  } catch (error) {
+    console.error(variant.label, error);
+  } finally {
+    resetDefaultFeature27Tolerance();
+  }
+}
+```
+
+## 交互结果与对比
+
+展开演示中的“本变体的完整建模输入”可以核对执行的 JSON，独立页面还提供完整 HTML 与 JavaScript 源码。二维线条是指定深度下的壁截面，倒角和裁切后的体积以三维结果为准。网格存在与包围盒非退化只是基本检查，不等于已验证流形、无自交或可加工。
+
+<ModelingExample id="origin" />
+
+## 参数与接口
+
+参见[特征消息和全部字段](../../feature-modules/modeling)、[截面分析](../../feature-modules/analysis)及[接口参考](../../api/reference)。

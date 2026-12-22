@@ -1,0 +1,92 @@
+---
+sidebar_position: 24
+---
+
+import ModelingExample from '@site/src/components/ModelingExample';
+
+# 求交距离公差
+
+固定小间隙，只改变 intersectionDistanceTolerance。结果同时显示命中类型和最近点补偿；不同求交器路径可能得到相同输出，应以实际统计为准。
+
+## 建模步骤与观察方法
+
+固定间隙 0.05，近交补偿阈值保持 0.001，仅把求交距离公差从 1e−8 改为 0.1。页面展示局部命中类型及完整闭环错误，不能把公差放宽后的命中当成精确相交。
+
+## 特征定义与参数变体
+
+下面的代码包含本例使用的辅助函数和全部参数变体，与交互演示使用相同的建模输入。
+
+```js title="特征定义与参数变体"
+const v = (x = 0, y = 0, z = 0) => ({
+  x,
+  y,
+  z
+});
+const side = (x, y, nx, ny) => ({
+  type: 'Side',
+  origin: v(x, y),
+  normal: v(nx, ny)
+});
+const arc = (x, y, r, clockwise = false, extra = {}) => ({
+  type: 'Angle',
+  origin: v(x, y),
+  direction: v(0, 0, -1),
+  radius: r,
+  clockwise,
+  ...extra
+});
+const rectangle = () => ({
+  type: 'CustomFeature2_7',
+  origin: v(),
+  direction: v(0, 0, -1),
+  depth: 12,
+  bottomType: 'Blind',
+  loop: [side(0, 0, 0, 1), side(30, 0, -1, 0), side(30, 20, 0, -1), side(0, 20, 1, 0)]
+});
+const variant = (label, input, extra = {}) => ({
+  label,
+  input,
+  ...extra
+});
+const variants = [1e-8, .1].map(t => variant(`求交公差 ${t}`, {
+  ...rectangle(),
+  loop: [side(0, 10.05, 0, -1), arc(0, 0, 10)],
+  tolerance: {
+    intersectionDistanceTolerance: t,
+    slicerNearIntersectionTolerance: .001
+  }
+}));
+```
+
+## 执行建模
+
+安装公开包后，将下面的调用接在上方定义后执行。每个变体独立建模，返回的对象可交给 Three.js 场景显示；浏览器中的 CDN Viewer 已完成显示接入。
+
+```js title="建模调用"
+import { Builder, setDefaultFeature27Tolerance, resetDefaultFeature27Tolerance } from '@tuo/feature27';
+
+// 接在上方 variants 定义后执行；object 是可加入 Three.js 场景的结果。
+for (const variant of variants) {
+  resetDefaultFeature27Tolerance();
+  try {
+    if (variant.defaults) setDefaultFeature27Tolerance(variant.defaults);
+    const input = structuredClone(variant.input);
+    const object = new Builder().getThreeObject(input, variant.options);
+    console.log(variant.label, object);
+  } catch (error) {
+    console.error(variant.label, error);
+  } finally {
+    resetDefaultFeature27Tolerance();
+  }
+}
+```
+
+## 交互结果与对比
+
+展开演示中的“本变体的完整建模输入”可以核对执行的 JSON，独立页面还提供完整 HTML 与 JavaScript 源码。二维线条是指定深度下的壁截面，倒角和裁切后的体积以三维结果为准。网格存在与包围盒非退化只是基本检查，不等于已验证流形、无自交或可加工。
+
+<ModelingExample id="intersection-tolerance" />
+
+## 参数与接口
+
+参见[特征消息和全部字段](../../feature-modules/modeling)、[截面分析](../../feature-modules/analysis)及[接口参考](../../api/reference)。

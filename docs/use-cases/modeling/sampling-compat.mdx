@@ -1,0 +1,96 @@
+---
+sidebar_position: 18
+---
+
+import ModelingExample from '@site/src/components/ModelingExample';
+
+# 兼容采样参数
+
+cylinderPlaneSamplingTolerance 为兼容参数；当前解析路径可能无可见差异。页面显示实际几何指纹，不人为制造变化。
+
+## 建模步骤与观察方法
+
+两列仅改变 cylinderPlaneSamplingTolerance。当前解析圆柱截面路径产生相同几何指纹，这是实际效果，不代表示例未切换参数。需要控制显示网格的精度时比较 meshChordTolerance。
+
+## 特征定义与参数变体
+
+下面的代码包含本例使用的辅助函数和全部参数变体，与交互演示使用相同的建模输入。
+
+```js title="特征定义与参数变体"
+const v = (x = 0, y = 0, z = 0) => ({
+  x,
+  y,
+  z
+});
+const side = (x, y, nx, ny) => ({
+  type: 'Side',
+  origin: v(x, y),
+  normal: v(nx, ny)
+});
+const arc = (x, y, r, clockwise = false, extra = {}) => ({
+  type: 'Angle',
+  origin: v(x, y),
+  direction: v(0, 0, -1),
+  radius: r,
+  clockwise,
+  ...extra
+});
+const rectangle = () => ({
+  type: 'CustomFeature2_7',
+  origin: v(),
+  direction: v(0, 0, -1),
+  depth: 12,
+  bottomType: 'Blind',
+  loop: [side(0, 0, 0, 1), side(30, 0, -1, 0), side(30, 20, 0, -1), side(0, 20, 1, 0)]
+});
+const circle = () => ({
+  ...rectangle(),
+  loop: [arc(15, 10, 10)]
+});
+const variant = (label, input, extra = {}) => ({
+  label,
+  input,
+  ...extra
+});
+const change = (make, fn) => {
+  const x = make();
+  fn(x);
+  return x;
+};
+const variants = [1, .01].map(t => variant(`兼容采样值 ${t}`, change(circle, x => x.tolerance = {
+  cylinderPlaneSamplingTolerance: t
+})));
+```
+
+## 执行建模
+
+安装公开包后，将下面的调用接在上方定义后执行。每个变体独立建模，返回的对象可交给 Three.js 场景显示；浏览器中的 CDN Viewer 已完成显示接入。
+
+```js title="建模调用"
+import { Builder, setDefaultFeature27Tolerance, resetDefaultFeature27Tolerance } from '@tuo/feature27';
+
+// 接在上方 variants 定义后执行；object 是可加入 Three.js 场景的结果。
+for (const variant of variants) {
+  resetDefaultFeature27Tolerance();
+  try {
+    if (variant.defaults) setDefaultFeature27Tolerance(variant.defaults);
+    const input = structuredClone(variant.input);
+    const object = new Builder().getThreeObject(input, variant.options);
+    console.log(variant.label, object);
+  } catch (error) {
+    console.error(variant.label, error);
+  } finally {
+    resetDefaultFeature27Tolerance();
+  }
+}
+```
+
+## 交互结果与对比
+
+展开演示中的“本变体的完整建模输入”可以核对执行的 JSON，独立页面还提供完整 HTML 与 JavaScript 源码。二维线条是指定深度下的壁截面，倒角和裁切后的体积以三维结果为准。网格存在与包围盒非退化只是基本检查，不等于已验证流形、无自交或可加工。
+
+<ModelingExample id="sampling-compat" />
+
+## 参数与接口
+
+参见[特征消息和全部字段](../../feature-modules/modeling)、[截面分析](../../feature-modules/analysis)及[接口参考](../../api/reference)。

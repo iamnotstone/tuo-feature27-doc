@@ -1,0 +1,176 @@
+---
+sidebar_position: 25
+---
+
+import ModelingExample from '@site/src/components/ModelingExample';
+
+# 真实共线圆弧的新旧算法对比
+
+使用固定的共线圆弧历史数据，保留原始坐标与轴向。只改变 intersectionMode；该兼容案例不应当作新数据的法线模板。
+
+## 建模步骤与观察方法
+
+采用固定历史共线圆弧数据，不改原始坐标和法线，仅切换 intersectionMode。当前 new 与 legacy 会生成不同离散几何。历史消息中的附带字段保留便于核对，并不表示这些字段均由 Feature27 解释。
+
+## 特征定义与参数变体
+
+下面的代码包含本例使用的辅助函数和全部参数变体，与交互演示使用相同的建模输入。
+
+```js title="特征定义与参数变体"
+const copy = x => structuredClone(x);
+const variant = (label, input, extra = {}) => ({
+  label,
+  input,
+  ...extra
+});
+const fixtures = {
+  "collinear-angle": {
+    "origin": {
+      "x": 16.735347747802734,
+      "y": -97.9362258911133,
+      "z": -175.5
+    },
+    "xDirection": {
+      "x": 0.7071067811865476,
+      "y": -0.7071067811865476,
+      "z": 0
+    },
+    "depth": {
+      "value": 6
+    },
+    "direction": {
+      "x": 0,
+      "y": 0,
+      "z": 1
+    },
+    "bottomType": "Plane",
+    "loop": [{
+      "type": "Side",
+      "isOpen": false,
+      "origin": {
+        "x": 16.735347747802734,
+        "y": -97.9362258911133,
+        "z": -175.5
+      },
+      "normal": {
+        "x": 0.7071067811865476,
+        "y": -0.7071067811865476,
+        "z": 0
+      },
+      "slope": 0
+    }, {
+      "type": "Angle",
+      "isOpen": false,
+      "origin": {
+        "x": 23.92114830017089,
+        "y": -93.72027587890625,
+        "z": -175.5
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "radius": 2.100001456058453,
+      "clockwise": false
+    }, {
+      "type": "Side",
+      "isOpen": false,
+      "origin": {
+        "x": 25.40452035981015,
+        "y": -95.20675054473087,
+        "z": -175.5
+      },
+      "normal": {
+        "x": -0.7071067811865476,
+        "y": 0.7071067811865476,
+        "z": 0
+      },
+      "slope": 0
+    }, {
+      "type": "Angle",
+      "isOpen": false,
+      "origin": {
+        "x": 21,
+        "y": -96.50000000000003,
+        "z": -175.5
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "radius": 4.500000000000005,
+      "clockwise": false
+    }, {
+      "type": "Side",
+      "isOpen": false,
+      "origin": {
+        "x": 19.779849063135742,
+        "y": -100.83142374875392,
+        "z": -175.5
+      },
+      "normal": {
+        "x": -0.7071067811865476,
+        "y": 0.7071067811865476,
+        "z": 0
+      },
+      "slope": 0
+    }, {
+      "type": "Angle",
+      "isOpen": false,
+      "origin": {
+        "x": 18.220272064208984,
+        "y": -99.42115020751955,
+        "z": -175.5
+      },
+      "direction": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "radius": 2.100001456058468,
+      "clockwise": false
+    }],
+    "type": "CustomFeature2_7"
+  }
+};
+const variants = ['legacy', 'new'].map(m => variant(m, {
+  ...copy(fixtures['collinear-angle']),
+  intersectionMode: m,
+  bottomType: 'Blind'
+}));
+```
+
+## 执行建模
+
+安装公开包后，将下面的调用接在上方定义后执行。每个变体独立建模，返回的对象可交给 Three.js 场景显示；浏览器中的 CDN Viewer 已完成显示接入。
+
+```js title="建模调用"
+import { Builder, setDefaultFeature27Tolerance, resetDefaultFeature27Tolerance } from '@tuo/feature27';
+
+// 接在上方 variants 定义后执行；object 是可加入 Three.js 场景的结果。
+for (const variant of variants) {
+  resetDefaultFeature27Tolerance();
+  try {
+    if (variant.defaults) setDefaultFeature27Tolerance(variant.defaults);
+    const input = structuredClone(variant.input);
+    const object = new Builder().getThreeObject(input, variant.options);
+    console.log(variant.label, object);
+  } catch (error) {
+    console.error(variant.label, error);
+  } finally {
+    resetDefaultFeature27Tolerance();
+  }
+}
+```
+
+## 交互结果与对比
+
+展开演示中的“本变体的完整建模输入”可以核对执行的 JSON，独立页面还提供完整 HTML 与 JavaScript 源码。二维线条是指定深度下的壁截面，倒角和裁切后的体积以三维结果为准。网格存在与包围盒非退化只是基本检查，不等于已验证流形、无自交或可加工。
+
+<ModelingExample id="legacy" />
+
+## 参数与接口
+
+参见[特征消息和全部字段](../../feature-modules/modeling)、[截面分析](../../feature-modules/analysis)及[接口参考](../../api/reference)。

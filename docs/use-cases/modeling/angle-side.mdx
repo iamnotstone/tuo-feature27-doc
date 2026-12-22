@@ -1,0 +1,99 @@
+---
+sidebar_position: 8
+---
+
+import ModelingExample from '@site/src/components/ModelingExample';
+
+# 圆弧到直壁的四种组合
+
+前一 Angle.clockwise 改变遍历方向；前一 Angle.nearCross 选择交点。四种组合真实计算；不能形成有效闭环的组合会显示诊断。
+
+## 建模步骤与观察方法
+
+四列按前弧 clockwise=false/true、nearCross=true/false 排列。绿色方块为算法选点时采用的参数起点，箭头为参数遍历方向；起点是支撑曲线的选点参考，不一定等于最终裁剪圆弧端点。其中三种组合会使某些直壁法线与当前轮廓的局部内侧相反，页面逐项标出墙索引；这些是参数诊断组合，不能直接用作有效切削体。
+
+## 特征定义与参数变体
+
+下面的代码包含本例使用的辅助函数和全部参数变体，与交互演示使用相同的建模输入。
+
+```js title="特征定义与参数变体"
+const v = (x = 0, y = 0, z = 0) => ({
+  x,
+  y,
+  z
+});
+const side = (x, y, nx, ny) => ({
+  type: 'Side',
+  origin: v(x, y),
+  normal: v(nx, ny)
+});
+const arc = (x, y, r, clockwise = false, extra = {}) => ({
+  type: 'Angle',
+  origin: v(x, y),
+  direction: v(0, 0, -1),
+  radius: r,
+  clockwise,
+  ...extra
+});
+const rectangle = () => ({
+  type: 'CustomFeature2_7',
+  origin: v(),
+  direction: v(0, 0, -1),
+  depth: 12,
+  bottomType: 'Blind',
+  loop: [side(0, 0, 0, 1), side(30, 0, -1, 0), side(30, 20, 0, -1), side(0, 20, 1, 0)]
+});
+const variant = (label, input, extra = {}) => ({
+  label,
+  input,
+  ...extra
+});
+const change = (make, fn) => {
+  const x = make();
+  fn(x);
+  return x;
+};
+const clipped = () => ({
+  ...rectangle(),
+  loop: [side(0, -6, 0, 1), side(6, 0, -1, 0), arc(0, 0, 10, false, {
+    nearCross: false
+  })]
+});
+const variants = [false, true].flatMap(c => [true, false].map(n => variant(`前弧 clockwise=${c}, nearCross=${n}`, change(clipped, x => Object.assign(x.loop[2], {
+  clockwise: c,
+  nearCross: n
+})))));
+```
+
+## 执行建模
+
+安装公开包后，将下面的调用接在上方定义后执行。每个变体独立建模，返回的对象可交给 Three.js 场景显示；浏览器中的 CDN Viewer 已完成显示接入。
+
+```js title="建模调用"
+import { Builder, setDefaultFeature27Tolerance, resetDefaultFeature27Tolerance } from '@tuo/feature27';
+
+// 接在上方 variants 定义后执行；object 是可加入 Three.js 场景的结果。
+for (const variant of variants) {
+  resetDefaultFeature27Tolerance();
+  try {
+    if (variant.defaults) setDefaultFeature27Tolerance(variant.defaults);
+    const input = structuredClone(variant.input);
+    const object = new Builder().getThreeObject(input, variant.options);
+    console.log(variant.label, object);
+  } catch (error) {
+    console.error(variant.label, error);
+  } finally {
+    resetDefaultFeature27Tolerance();
+  }
+}
+```
+
+## 交互结果与对比
+
+展开演示中的“本变体的完整建模输入”可以核对执行的 JSON，独立页面还提供完整 HTML 与 JavaScript 源码。二维线条是指定深度下的壁截面，倒角和裁切后的体积以三维结果为准。网格存在与包围盒非退化只是基本检查，不等于已验证流形、无自交或可加工。
+
+<ModelingExample id="angle-side" />
+
+## 参数与接口
+
+参见[特征消息和全部字段](../../feature-modules/modeling)、[截面分析](../../feature-modules/analysis)及[接口参考](../../api/reference)。

@@ -1,0 +1,214 @@
+{
+  "catalogHash": "fde8bd32b157d10de36970af9f905bdfbbf85ae8aa8b5225d646ff83de8e142d",
+  "groups": [
+    {
+      "label": "基础特征表达",
+      "ids": [
+        "planes",
+        "origin",
+        "directions",
+        "cylinders",
+        "slot",
+        "islands"
+      ]
+    },
+    {
+      "label": "方向与交点对比",
+      "ids": [
+        "side-angle",
+        "angle-side",
+        "angle-angle",
+        "four-hits",
+        "mixed-arcs"
+      ]
+    },
+    {
+      "label": "边缘与体积修饰",
+      "ids": [
+        "bevel",
+        "round",
+        "offset",
+        "arc-offset",
+        "bottom",
+        "split",
+        "parasite"
+      ]
+    },
+    {
+      "label": "公差与截面分析",
+      "ids": [
+        "mesh-tolerance",
+        "sampling-compat",
+        "tolerance-levels",
+        "near-hit",
+        "intersection-tolerance",
+        "analysis",
+        "legacy"
+      ]
+    },
+    {
+      "label": "组合应用",
+      "ids": [
+        "composite"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "planes",
+      "title": "矩形口袋与内法线",
+      "purpose": "四个 Side 表达矩形切削体积；绿色箭头指向切削体积内部。尺寸单位由模型统一约定。",
+      "variantsHash": "df3ea4ea5e0140168eb3535a7095c3d6c45456cee210ccd0e6c29ff5c3e22602"
+    },
+    {
+      "id": "origin",
+      "title": "起点与深度",
+      "purpose": "origin 确定起始截面，depth 沿 direction 延伸。平面支撑位置与起点一起平移。",
+      "variantsHash": "7778b6934b2ff8519983fe4459944a66832cdcb34ed80dece9ac333bd96a3633"
+    },
+    {
+      "id": "directions",
+      "title": "加工方向与环顺序",
+      "purpose": "从 origin − direction × L 看向 origin。局部外环逆时针；旋转坐标系时同时变换 origin、normal 和 Angle.direction。",
+      "variantsHash": "46539527453b4359f4cbec493fb866228e1989ba6e22d1ce06bd239598e9ad10"
+    },
+    {
+      "id": "cylinders",
+      "title": "圆柱与锥度",
+      "purpose": "一个完整 Angle 可独立闭环。angle 是弧度制锥度，不是圆弧扫过角；沿深度半径减小。",
+      "variantsHash": "3050be1332ad4b51a96b29063592bbfb0d3ce092d0f20ab410f68f04dfbc0518"
+    },
+    {
+      "id": "slot",
+      "title": "直槽与相切圆弧",
+      "purpose": "Side 与 Angle 交替表达胶囊形槽。相切只有一个交点，切换 nearCross 不应凭空产生第二种轮廓。",
+      "variantsHash": "b658f4de19e23d9d413f8b71ca3fac3cbef3b20237beee2be57627d2defb6e18"
+    },
+    {
+      "id": "islands",
+      "title": "圆岛与矩形岛",
+      "purpose": "innerLoops 表达切削体积中保留的岛。内环按顺时针连接，圆岛 clockwise=true；岛的内法线指向岛外的切削区域。",
+      "variantsHash": "c4368eb84a551af90624363eb6913e30c88163a608b68848d4baf71ce81c6c2a"
+    },
+    {
+      "id": "side-angle",
+      "title": "直壁到圆弧的交点选择",
+      "purpose": "只切换前一 Side.nearCross。true 选择有向参数较小的交点，false 选择较大的交点；参数可以为负数。橙色为前壁，蓝色为当前壁。",
+      "variantsHash": "3fda11bf23b2d25e373eebc8087bf09f71c46da42b8242023c53f065e7907658"
+    },
+    {
+      "id": "angle-side",
+      "title": "圆弧到直壁的四种组合",
+      "purpose": "前一 Angle.clockwise 改变遍历方向；前一 Angle.nearCross 选择交点。四种组合真实计算；不能形成有效闭环的组合会显示诊断。",
+      "variantsHash": "9da92eb6418d066ef241d0d66e735d4e95880e98a298e79f9318ef232c1b9325"
+    },
+    {
+      "id": "angle-angle",
+      "title": "两圆弧的八种组合",
+      "purpose": "分别改变前弧 clockwise、当前弧 clockwise 和前弧 nearCross。当前弧 clockwise 还决定其圆内/圆外判定。两圆相交形成透镜或外侧弧，组合需结合整体闭环判断。",
+      "variantsHash": "8779f9e9b5ef314c90304571c5a47e0698da3ea550aee61c616fc9303e61fc02"
+    },
+    {
+      "id": "bevel",
+      "title": "上下倒斜角",
+      "purpose": "topChamferSize 与 bottomChamferSize 分别控制顶部和底部。相邻侧壁可以设置不同尺寸。",
+      "variantsHash": "9dcdd0b99923906ce3fdd6d3bfdba8ed72eac81835a26f74e52c2aa77cf17576"
+    },
+    {
+      "id": "round",
+      "title": "上下圆角",
+      "purpose": "Round 通过多层截面形成圆角；与相同尺寸 Bevel 对比边缘过渡。",
+      "variantsHash": "25076649c95e3b180deb457336fc6dd099665de0388c77ce2b883e594cd1f816"
+    },
+    {
+      "id": "offset",
+      "title": "整体正负偏移",
+      "purpose": "正 offset 使切削体积向外扩张，负值收缩，同时影响顶部和底部。灰色虚线为零偏移截面；圆岛在正偏移时收缩。",
+      "variantsHash": "1a02da5c162509507722bcef7c12e4ddf511863861c5ffe9327c37086b9ed596"
+    },
+    {
+      "id": "arc-offset",
+      "title": "圆弧偏移与锥度",
+      "purpose": "比较圆弧偏移与 angle：offset 改变整体边界，angle 使半径随深度变化。",
+      "variantsHash": "5aee3288d1a06d9eee70d1d8a866cfcba7b04836cf52c4ef1b584f900b79d4e6"
+    },
+    {
+      "id": "bottom",
+      "title": "盲特征与贯穿特征",
+      "purpose": "Blind 与 Through 的底部倒角语义不同。当前实现常规建模仍生成底盖，不能把 Through 理解成自动删除底面。",
+      "variantsHash": "2b0d3c1afaa9d89e0aaae2e8c7ffb4bec668bfc923b6c1c95698fdbd4be0e8ff"
+    },
+    {
+      "id": "split",
+      "title": "分割平面及法线反转",
+      "purpose": "splitPlane.normal 指向被移除的一侧。这里 X=15 分割；反转法线保留相反半体。此法线与 Side.normal 的含义不同。",
+      "variantsHash": "6e05bf3c5b0c474e6b64a109b79cdabb738d405af56747a8636e74528f557147"
+    },
+    {
+      "id": "parasite",
+      "title": "寄生特征与宿主",
+      "purpose": "显示独立切削体与 parasite 模式的实际输出。宿主为灰色参考实体；仅宿主存在不代表寄生特征生成成功。统计仅计特征自身网格。",
+      "variantsHash": "826e27f228caa6d4d141ec9bd293e4c930bf43536c8f5bebfa8479e94e17db07"
+    },
+    {
+      "id": "mesh-tolerance",
+      "title": "弦高公差与网格精度",
+      "purpose": "meshChordTolerance 越小，圆弧离散通常越细。比较实际三角形数与顶点数；不把网格离散误差当作解析求交误差。",
+      "variantsHash": "a9071fdf7e5f0a11d2edd7f8268ac00ecee02fbfa0d83451ec53434fd7cbb5c6"
+    },
+    {
+      "id": "sampling-compat",
+      "title": "兼容采样参数",
+      "purpose": "cylinderPlaneSamplingTolerance 为兼容参数；当前解析路径可能无可见差异。页面显示实际几何指纹，不人为制造变化。",
+      "variantsHash": "5ee117801878ea08547c536a9b0617a3c0b1431530d85c11450edefb4b8d6a5e"
+    },
+    {
+      "id": "tolerance-levels",
+      "title": "默认、特征与调用公差",
+      "purpose": "先设置全局默认，再由 unit.tolerance 覆盖，最后 getThreeObject 的 options.tolerance 覆盖。每次计算后恢复默认，显示实际配置及网格。",
+      "variantsHash": "2adb34a7d28837a15ca70e70f0857b270634a3534177cff89ab3cc48d1c356bd"
+    },
+    {
+      "id": "analysis",
+      "title": "任意深度的壁截面分析",
+      "purpose": "analyzeWallSection 返回世界坐标曲线。比较锥面不同深度及额外偏移后的截面，橙色三维线和下方曲线均为实际采样。",
+      "variantsHash": "2fe4dd511743b5bd2408b24455bd59cad5bf96d3c443e936aa43dfa640d8f983"
+    },
+    {
+      "id": "composite",
+      "title": "带岛、倒角与偏移的组合口袋",
+      "purpose": "从矩形外环、圆岛、顶部斜角到偏移逐步组合。所有参数均保留在页面完整输入中。",
+      "variantsHash": "7c7762dbd3a5676245806ddc2765ca11b70bc72635880b151aa082e355860218"
+    },
+    {
+      "id": "four-hits",
+      "title": "斜轴圆柱与四个候选交点",
+      "purpose": "两个圆柱的轴向分别向 X、Y 倾斜；截面形成长轴相互垂直的椭圆，存在四个交点。选点来自实际壁截面计算，不能简化为固定的上下两个点。",
+      "variantsHash": "0c0081405288ea9c3553d07d913633fce60a47e342f8dfa204679d608fcaafa4"
+    },
+    {
+      "id": "near-hit",
+      "title": "精确相交、近交与无交点",
+      "purpose": "圆弧与直壁从精确相切到小间隙、再到超出近交容差。slicerNearIntersectionTolerance 控制无解析交点时的最近点补偿；接受近交不代表存在精确闭合轮廓。",
+      "variantsHash": "16cba0b8986b4d7f1fc2cb6a5c3e1e308f2ade587963b75dd11ee394f7c8d2fe"
+    },
+    {
+      "id": "intersection-tolerance",
+      "title": "求交距离公差",
+      "purpose": "固定小间隙，只改变 intersectionDistanceTolerance。结果同时显示命中类型和最近点补偿；不同求交器路径可能得到相同输出，应以实际统计为准。",
+      "variantsHash": "a618d1e319422ecd7729a5034ca7e6fc19583d976c44177ceb9b85a99524424a"
+    },
+    {
+      "id": "legacy",
+      "title": "真实共线圆弧的新旧算法对比",
+      "purpose": "使用固定的共线圆弧历史数据，保留原始坐标与轴向。只改变 intersectionMode；该兼容案例不应当作新数据的法线模板。",
+      "variantsHash": "2d513532b5aa526590397a83d2f0e6baf8d4e4d5a803060416d65318ec76aebe"
+    },
+    {
+      "id": "mixed-arcs",
+      "title": "真实凹凸圆弧与侧向口袋",
+      "purpose": "历史侧向加工案例同时包含 Side、凸圆弧、凹圆弧和顶部倒角。原始几何完整保留；对照去掉倒角后的结果。",
+      "variantsHash": "8105fa6c37d11f91f06e4f74cfed062de1a3fd26f6147476200c6d3caa273d4a"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+const fs=require('node:fs');
+const path=require('node:path');
+const crypto=require('node:crypto');
+const vm=require('node:vm');
+const manual=path.resolve(__dirname,'..'),root=path.dirname(manual);
+const hash=file=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,file),'utf8').replace(/\r\n/g,'\n')).digest('hex');
+const manifest=JSON.parse(fs.readFileSync(path.join(manual,'static/runtime/manifest.json'),'utf8'));
+for(const [file,expected] of Object.entries(manifest.sourceHashes))if(hash(file)!==expected)throw new Error(`Modeling runtime is stale: ${file}. Rebuild with node manual/scripts/build-modeling-runtime.cjs in a library development checkout.`);
+if(hash('manual/static/runtime/feature27.js')!==manifest.bundleHash)throw new Error('Modeling bundle hash mismatch');
+const inventory=JSON.parse(fs.readFileSync(path.join(manual,'maintenance/modeling-examples.json'),'utf8'));
+const code=fs.readFileSync(path.join(manual,'static/examples/modeling/cases.js'),'utf8');
+if(hash('manual/static/examples/modeling/cases.js')!==inventory.catalogHash)throw new Error('Regenerate modeling documentation after changing executable cases');
+const ids=[...code.matchAll(/\{id:'([^']+)'/g)].map(x=>x[1]);
+if(new Set(ids).size!==ids.length)throw new Error('Duplicate modeling example ID');
+if(JSON.stringify(ids)!==JSON.stringify(inventory.cases.map(c=>c.id)))throw new Error('Modeling inventory differs from executable cases');
+for(const item of inventory.cases){
+ const text=fs.readFileSync(path.join(manual,`docs/use-cases/modeling/${item.id}.mdx`),'utf8');
+ if(!text.includes(`<ModelingExample id="${item.id}" />`))throw new Error(`Missing runnable example: ${item.id}`);
+ const snippet=text.replace(/\r\n/g,'\n').match(/```js title="特征定义与参数变体"\n([\s\S]*?)\n```/)?.[1];
+ if(!snippet)throw new Error(`Missing inline example code: ${item.id}`);
+ const variants=vm.runInNewContext(snippet+';variants',{structuredClone});
+ const variantsHash=crypto.createHash('sha256').update(JSON.stringify(variants)).digest('hex');
+ if(variantsHash!==item.variantsHash)throw new Error(`Inline inputs differ from executable example: ${item.id}`);
+ if(!text.includes('```js title="建模调用"'))throw new Error(`Missing modeling invocation: ${item.id}`);
+ if(!/[\u4e00-\u9fff]/.test(item.title))throw new Error(`Missing Chinese title: ${item.id}`);
+}
+const fixtures=JSON.parse(fs.readFileSync(path.join(manual,'static/examples/modeling/fixtures.json'),'utf8'));
+for(const [name,input] of Object.entries(fixtures))if(JSON.stringify(input)!==JSON.stringify(JSON.parse(fs.readFileSync(path.join(root,`tests/fixtures/modeling/${name}.json`),'utf8')).input))throw new Error(`Fixture changed: ${name}`);
+const html=fs.readFileSync(path.join(manual,'static/examples/modeling/index.html'),'utf8');
+if(!html.includes('https://resource.api.tiangongtuxue.com/tuo-visual-viewer/latest/tuo-visual-viewer.umd.js'))throw new Error('Viewer must use official CDN');
+console.log(`Verified ${ids.length} runnable modeling chapters; source snapshot ${manifest.version}, topology ${manifest.topologyVersion}`);

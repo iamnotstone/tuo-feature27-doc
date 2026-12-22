@@ -1,0 +1,269 @@
+{
+  "collinear-angle": {
+    "origin": {
+      "x": 16.735347747802734,
+      "y": -97.9362258911133,
+      "z": -175.5
+    },
+    "xDirection": {
+      "x": 0.7071067811865476,
+      "y": -0.7071067811865476,
+      "z": 0
+    },
+    "depth": {
+      "value": 6
+    },
+    "direction": {
+      "x": 0,
+      "y": 0,
+      "z": 1
+    },
+    "bottomType": "Plane",
+    "loop": [
+      {
+        "type": "Side",
+        "isOpen": false,
+        "origin": {
+          "x": 16.735347747802734,
+          "y": -97.9362258911133,
+          "z": -175.5
+        },
+        "normal": {
+          "x": 0.7071067811865476,
+          "y": -0.7071067811865476,
+          "z": 0
+        },
+        "slope": 0
+      },
+      {
+        "type": "Angle",
+        "isOpen": false,
+        "origin": {
+          "x": 23.92114830017089,
+          "y": -93.72027587890625,
+          "z": -175.5
+        },
+        "direction": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "radius": 2.100001456058453,
+        "clockwise": false
+      },
+      {
+        "type": "Side",
+        "isOpen": false,
+        "origin": {
+          "x": 25.40452035981015,
+          "y": -95.20675054473087,
+          "z": -175.5
+        },
+        "normal": {
+          "x": -0.7071067811865476,
+          "y": 0.7071067811865476,
+          "z": 0
+        },
+        "slope": 0
+      },
+      {
+        "type": "Angle",
+        "isOpen": false,
+        "origin": {
+          "x": 21,
+          "y": -96.50000000000003,
+          "z": -175.5
+        },
+        "direction": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "radius": 4.500000000000005,
+        "clockwise": false
+      },
+      {
+        "type": "Side",
+        "isOpen": false,
+        "origin": {
+          "x": 19.779849063135742,
+          "y": -100.83142374875392,
+          "z": -175.5
+        },
+        "normal": {
+          "x": -0.7071067811865476,
+          "y": 0.7071067811865476,
+          "z": 0
+        },
+        "slope": 0
+      },
+      {
+        "type": "Angle",
+        "isOpen": false,
+        "origin": {
+          "x": 18.220272064208984,
+          "y": -99.42115020751955,
+          "z": -175.5
+        },
+        "direction": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "radius": 2.100001456058468,
+        "clockwise": false
+      }
+    ],
+    "type": "CustomFeature2_7"
+  },
+  "mixed-arc-top-bevel": {
+    "parasite": false,
+    "pocketType": "rulePocket",
+    "pocketName": "未命名",
+    "sourceNodeId": "myUniqueId_2277",
+    "origin": {
+      "x": 138,
+      "y": -1.9095836023552692e-14,
+      "z": 110.5
+    },
+    "direction": {
+      "x": 0,
+      "y": -1,
+      "z": 0
+    },
+    "xDirection": {
+      "x": 0,
+      "y": 0,
+      "z": -1
+    },
+    "width": {
+      "value": 39.79999351501465
+    },
+    "length": {
+      "value": 24
+    },
+    "depth": {
+      "value": 45.49999999999998
+    },
+    "bottomType": "Plane",
+    "loop": [
+      {
+        "topChamferType": "Bevel",
+        "topChamferSize": 1.2000000476836967,
+        "type": "Side",
+        "origin": {
+          "x": 146.30404663085938,
+          "y": -23.350000381469727,
+          "z": 120
+        },
+        "normal": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "open": false,
+        "slope": 0
+      },
+      {
+        "topChamferType": "Bevel",
+        "topChamferSize": 1.2000000476836967,
+        "type": "Side",
+        "origin": {
+          "x": 150,
+          "y": -45,
+          "z": 0
+        },
+        "normal": {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        "open": true,
+        "slope": 0
+      },
+      {
+        "topChamferType": "Bevel",
+        "topChamferSize": 1.2000000476836967,
+        "type": "Side",
+        "origin": {
+          "x": 146.30404663085938,
+          "y": -23.350000381469727,
+          "z": 101
+        },
+        "normal": {
+          "x": -6.123234262925839e-17,
+          "y": 0,
+          "z": 1
+        },
+        "open": false,
+        "slope": 0
+      },
+      {
+        "topChamferType": "Bevel",
+        "topChamferSize": 1.2000000476836967,
+        "type": "Angle",
+        "origin": {
+          "x": 143.80809020996094,
+          "y": -1.7763568394002505e-14,
+          "z": 95.80000305175781
+        },
+        "direction": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "clockwise": true,
+        "radius": 5.199999809265137,
+        "cornerType": "Round"
+      },
+      {
+        "topChamferType": "Bevel",
+        "topChamferSize": 1.2000000476836967,
+        "type": "Angle",
+        "origin": {
+          "x": 137,
+          "y": -1.7763568394002505e-14,
+          "z": 110.5
+        },
+        "direction": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "clockwise": false,
+        "radius": 11,
+        "cornerType": "Round"
+      },
+      {
+        "topChamferType": "Bevel",
+        "topChamferSize": 1.2000000476836967,
+        "type": "Angle",
+        "origin": {
+          "x": 143.80809020996094,
+          "y": -1.7763568394002505e-14,
+          "z": 125.19999694824219
+        },
+        "direction": {
+          "x": 0,
+          "y": -1,
+          "z": 0
+        },
+        "clockwise": true,
+        "radius": 5.199999809265137,
+        "cornerType": "Round"
+      }
+    ],
+    "faceIndices": [
+      149,
+      71,
+      151,
+      76,
+      74,
+      73,
+      72,
+      77
+    ],
+    "key": "759e7e3c-07d2-4ce3-833f-96b7f9279ca3",
+    "type": "CustomFeature2_7"
+  }
+}

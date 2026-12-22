@@ -1,0 +1,223 @@
+---
+sidebar_position: 26
+---
+
+import ModelingExample from '@site/src/components/ModelingExample';
+
+# 真实凹凸圆弧与侧向口袋
+
+历史侧向加工案例同时包含 Side、凸圆弧、凹圆弧和顶部倒角。原始几何完整保留；对照去掉倒角后的结果。
+
+## 建模步骤与观察方法
+
+该固定历史侧向口袋含 clockwise=true/false 的相邻圆弧，展示凹凸过渡与圆弧到圆弧连接。第二列仅删除顶部倒角。原始数据不是新建矩形法线方向的替代规范。
+
+## 特征定义与参数变体
+
+下面的代码包含本例使用的辅助函数和全部参数变体，与交互演示使用相同的建模输入。
+
+```js title="特征定义与参数变体"
+const v = (x = 0, y = 0, z = 0) => ({
+  x,
+  y,
+  z
+});
+const arc = (x, y, r, clockwise = false, extra = {}) => ({
+  type: 'Angle',
+  origin: v(x, y),
+  direction: v(0, 0, -1),
+  radius: r,
+  clockwise,
+  ...extra
+});
+const copy = x => structuredClone(x);
+const variant = (label, input, extra = {}) => ({
+  label,
+  input,
+  ...extra
+});
+const change = (make, fn) => {
+  const x = make();
+  fn(x);
+  return x;
+};
+const fixtures = {
+  "mixed-arc-top-bevel": {
+    "parasite": false,
+    "pocketType": "rulePocket",
+    "pocketName": "未命名",
+    "sourceNodeId": "myUniqueId_2277",
+    "origin": {
+      "x": 138,
+      "y": -1.9095836023552692e-14,
+      "z": 110.5
+    },
+    "direction": {
+      "x": 0,
+      "y": -1,
+      "z": 0
+    },
+    "xDirection": {
+      "x": 0,
+      "y": 0,
+      "z": -1
+    },
+    "width": {
+      "value": 39.79999351501465
+    },
+    "length": {
+      "value": 24
+    },
+    "depth": {
+      "value": 45.49999999999998
+    },
+    "bottomType": "Plane",
+    "loop": [{
+      "topChamferType": "Bevel",
+      "topChamferSize": 1.2000000476836967,
+      "type": "Side",
+      "origin": {
+        "x": 146.30404663085938,
+        "y": -23.350000381469727,
+        "z": 120
+      },
+      "normal": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "open": false,
+      "slope": 0
+    }, {
+      "topChamferType": "Bevel",
+      "topChamferSize": 1.2000000476836967,
+      "type": "Side",
+      "origin": {
+        "x": 150,
+        "y": -45,
+        "z": 0
+      },
+      "normal": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "open": true,
+      "slope": 0
+    }, {
+      "topChamferType": "Bevel",
+      "topChamferSize": 1.2000000476836967,
+      "type": "Side",
+      "origin": {
+        "x": 146.30404663085938,
+        "y": -23.350000381469727,
+        "z": 101
+      },
+      "normal": {
+        "x": -6.123234262925839e-17,
+        "y": 0,
+        "z": 1
+      },
+      "open": false,
+      "slope": 0
+    }, {
+      "topChamferType": "Bevel",
+      "topChamferSize": 1.2000000476836967,
+      "type": "Angle",
+      "origin": {
+        "x": 143.80809020996094,
+        "y": -1.7763568394002505e-14,
+        "z": 95.80000305175781
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "clockwise": true,
+      "radius": 5.199999809265137,
+      "cornerType": "Round"
+    }, {
+      "topChamferType": "Bevel",
+      "topChamferSize": 1.2000000476836967,
+      "type": "Angle",
+      "origin": {
+        "x": 137,
+        "y": -1.7763568394002505e-14,
+        "z": 110.5
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "clockwise": false,
+      "radius": 11,
+      "cornerType": "Round"
+    }, {
+      "topChamferType": "Bevel",
+      "topChamferSize": 1.2000000476836967,
+      "type": "Angle",
+      "origin": {
+        "x": 143.80809020996094,
+        "y": -1.7763568394002505e-14,
+        "z": 125.19999694824219
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "clockwise": true,
+      "radius": 5.199999809265137,
+      "cornerType": "Round"
+    }],
+    "faceIndices": [149, 71, 151, 76, 74, 73, 72, 77],
+    "key": "759e7e3c-07d2-4ce3-833f-96b7f9279ca3",
+    "type": "CustomFeature2_7"
+  }
+};
+const variants = [variant('含顶部倒角', {
+  ...copy(fixtures['mixed-arc-top-bevel']),
+  bottomType: 'Blind'
+}), variant('去除顶部倒角', change(() => ({
+  ...copy(fixtures['mixed-arc-top-bevel']),
+  bottomType: 'Blind'
+}), x => x.loop.forEach(w => {
+  delete w.topChamferType;
+  delete w.topChamferSize;
+})))];
+```
+
+## 执行建模
+
+安装公开包后，将下面的调用接在上方定义后执行。每个变体独立建模，返回的对象可交给 Three.js 场景显示；浏览器中的 CDN Viewer 已完成显示接入。
+
+```js title="建模调用"
+import { Builder, setDefaultFeature27Tolerance, resetDefaultFeature27Tolerance } from '@tuo/feature27';
+
+// 接在上方 variants 定义后执行；object 是可加入 Three.js 场景的结果。
+for (const variant of variants) {
+  resetDefaultFeature27Tolerance();
+  try {
+    if (variant.defaults) setDefaultFeature27Tolerance(variant.defaults);
+    const input = structuredClone(variant.input);
+    const object = new Builder().getThreeObject(input, variant.options);
+    console.log(variant.label, object);
+  } catch (error) {
+    console.error(variant.label, error);
+  } finally {
+    resetDefaultFeature27Tolerance();
+  }
+}
+```
+
+## 交互结果与对比
+
+展开演示中的“本变体的完整建模输入”可以核对执行的 JSON，独立页面还提供完整 HTML 与 JavaScript 源码。二维线条是指定深度下的壁截面，倒角和裁切后的体积以三维结果为准。网格存在与包围盒非退化只是基本检查，不等于已验证流形、无自交或可加工。
+
+<ModelingExample id="mixed-arcs" />
+
+## 参数与接口
+
+参见[特征消息和全部字段](../../feature-modules/modeling)、[截面分析](../../feature-modules/analysis)及[接口参考](../../api/reference)。
